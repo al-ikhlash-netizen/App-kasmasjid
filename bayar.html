@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portal Infak Rutin QRIS - Masjid Jami' Al-Ikhlash</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --islamic-green-deep: #064e3b;
+            --islamic-green-mint: #0f766e;
+            --islamic-gold: #d97706;
+            --slate-dark: #0f172a;
+            --slate-muted: #64748b;
+            --system-bg: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--system-bg);
+            background-image: radial-gradient(at 0% 0%, rgba(15, 118, 110, 0.08) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.08) 0px, transparent 50%);
+            color: var(--slate-dark);
+            min-height: 100vh;
+            padding-bottom: 45px;
+        }
+
+        .hero-header {
+            background: linear-gradient(135deg, var(--islamic-green-deep) 0%, var(--islamic-green-mint) 100%);
+            color: #ffffff;
+            padding: 22px 18px;
+            text-align: center;
+            border-bottom: 4px solid var(--islamic-gold);
+            box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.25);
+        }
+        .hero-header img {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 2px solid #fcd34d;
+            background: rgba(255,255,255,0.12);
+            margin-bottom: 8px;
+        }
+        .hero-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .hero-header p {
+            font-size: 12px;
+            color: #fef08a;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px 18px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+        }
+        .card-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--islamic-green-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            background: #f8fafc;
+            color: var(--slate-dark);
+            outline: none;
+        }
+        .form-control:focus {
+            background: #ffffff;
+            border-color: var(--islamic-green-mint);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--islamic-green-mint) 0%, var(--islamic-green-deep) 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(6, 78, 59, 0.22);
+        }
+        .btn-outline {
+            background: #f8fafc;
+            color: var(--islamic-green-deep);
+            border: 1.5px solid #cbd5e1;
+            font-size: 12.5px;
+            padding: 11px;
+            text-decoration: none;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            gap: 8px;
+            font-size: 13px;
+        }
+        .info-grid .lbl { color: var(--slate-muted); font-weight: 600; }
+        .info-grid .val { color: var(--slate-dark); font-weight: 800; }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+        .badge-lunas { background: #dcfce7; color: #166534; }
+        .badge-belum { background: #fef3c7; color: #92400e; }
+
+        /* GRID PILIHAN BULAN */
+        .bulan-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .bulan-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #ffffff;
+            user-select: none;
+        }
+        .bulan-item.lunas {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #065f46;
+            cursor: default;
+        }
+        .bulan-item.dipilih {
+            background: #fffbeb;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+        .bulan-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* PRESET NOMINAL */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .btn-preset {
+            padding: 10px 6px;
+            border-radius: 11px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--slate-dark);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-preset.active {
+            background: #ecfdf5;
+            border-color: var(--islamic-green-mint);
+            color: var(--islamic-green-deep);
+        }
+
+        /* KOTAK TOTAL TRANSFER */
+        .nominal-hero {
+            background: linear-gradient(135deg, var(--islamic-green-deep) 0%, #022c22 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 18px 14px;
+            text-align: center;
+            margin: 14px 0;
+            border: 2px solid var(--islamic-gold);
+        }
+        .nominal-hero .sub-lbl {
+            font-size: 11px;
+            color: #fef08a;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .nominal-hero .big-amt {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 5px 0;
+        }
+        .nominal-hero .detail-amt {
+            font-size: 11.5px;
+            color: #cbd5e1;
+        }
+        .btn-copy {
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fef08a;
+            border: 1px solid rgba(252, 211, 77, 0.6);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* QRIS DISPLAY */
+        .qris-box {
+            text-align: center;
+            background: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+        .qris-box img {
+            width: 100%;
+            max-width: 265px;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .qris-fallback {
+            display: none;
+            padding: 18px;
+            background: #fef2f2;
+            color: #991b1b;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-header">
+    <img src="logo_icon.png?v=2026" alt="Logo Masjid Jami' Al-Ikhlash" onerror="this.style.display='none'">
+    <h1>MASJID JAMI' AL-IKHLASH</h1>
+    <p>Portal Penyaluran Infak Rutin Donatur Tetap (QRIS)</p>
+</div>
+
+<div class="container">
+
+    <!-- PENCARIAN MANUAL ID DONATUR -->
+    <div class="card">
+        <div class="card-title"><span><i class="fa fa-search"></i> Cari ID Donatur Tetap</span></div>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="input-cari-donatur" class="form-control" placeholder="Contoh: DNT-001" style="text-transform: uppercase;" onkeypress="if(event.key==='Enter') cariDonaturManual()">
+            <button type="button" class="btn btn-primary" style="width: auto; padding: 0 20px;" onclick="cariDonaturManual()">Cek</button>
+        </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="card" id="card-loading" style="display: none; text-align: center; padding: 26px;">
+        <p style="font-size: 13px; font-weight: 700; color: var(--islamic-green-mint);">
+            <i class="fa fa-spinner fa-spin"></i> Memuat data donatur dari server...
+        </p>
+    </div>
+
+    <!-- AREA UTAMA DONATUR -->
+    <div id="area-portal-donatur" style="display: none;">
+
+        <!-- IDENTITAS DONATUR -->
+        <div class="card">
+            <div class="card-title">
+                <span><i class="fa fa-id-card"></i> Identitas Donatur</span>
+                <span id="badge-status-bulan-ini" class="badge badge-belum">-</span>
+            </div>
+            <div class="info-grid">
+                <span class="lbl">ID Donatur</span><span class="val" id="disp-kode">-</span>
+                <span class="lbl">Nama Muhsinin</span><span class="val" id="disp-nama">-</span>
+                <span class="lbl">Pos Penyaluran</span><span class="val" id="disp-rekening">-</span>
+                <span class="lbl">Komitmen / Bln</span><span class="val" id="disp-komitmen">-</span>
+            </div>
+        </div>
+
+        <!-- NOTIFIKASI ANTREAN PENDING -->
+        <div class="card" id="card-pending-info" style="display: none; background: #fffbeb; border-color: #fde68a;">
+            <div class="card-title" style="color: #b45309; border-bottom-color: #fde68a;">
+                <span><i class="fa fa-hourglass-half"></i> Menunggu Verifikasi Bendahara</span>
+            </div>
+            <p id="teks-pending-info" style="font-size: 12.5px; color: #78350f; line-height: 1.5;"></p>
+        </div>
+
+        <!-- PILIHAN BULAN & PEMBAYARAN QRIS -->
+        <div class="card">
+            <div class="card-title">
+                <span><i class="fa fa-calendar-alt"></i> Pilih Bulan Infak</span>
+                <select id="select-tahun-donatur" onchange="renderBulanGrid()" style="padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 800;"></select>
+            </div>
+            <p style="font-size: 11.5px; color: var(--slate-muted); margin-bottom: 8px;">
+                Centang bulan yang ingin disalurkan:
+            </p>
+            <div id="grid-bulan-donatur" class="bulan-grid"></div>
+
+            <!-- BLOK NOMINAL & QRIS -->
+            <div id="blok-pembayaran-qris" style="margin-top: 18px; border-top: 1px dashed #e2e8f0; padding-top: 16px;">
+                <label style="display: block; font-size: 12px; font-weight: 800; color: var(--slate-dark); margin-bottom: 8px;">
+                    Pilih Nominal Infak (atau Ketik Manual):
+                </label>
+
+                <div class="preset-grid">
+                    <button type="button" class="btn-preset active" id="btn-preset-komitmen" onclick="pilihNominalPreset('komitmen', this)">Sesuai Komitmen</button>
+                    <button type="button" class="btn-preset" onclick="pilihNominalPreset(100000, this)">Rp 100.000</button>
+                    <button type="button" class="btn-preset" onclick="pilihNominalPreset(200000, this)">Rp 200.000</button>
+                    <button type="button" class="btn-preset" onclick="pilihNominalPreset(300000, this)">Rp 300.000</button>
+                    <button type="button" class="btn-preset" onclick="pilihNominalPreset(400000, this)">Rp 400.000</button>
+                    <button type="button" class="btn-preset" onclick="pilihNominalPreset(500000, this)">Rp 500.000</button>
+                </div>
+
+                <input type="number" id="input-nominal-donasi" class="form-control" placeholder="Ketik nominal infak (Rp)..." min="1000" oninput="onInputManualNominal()">
+
+                <div class="nominal-hero">
+                    <div class="sub-lbl">TOTAL PENYALURAN INFAK QRIS</div>
+                    <div class="big-amt" id="disp-total-qris">Rp 0</div>
+                    <div class="detail-amt" id="disp-rincian-qris">-</div>
+                    <button type="button" class="btn-copy" onclick="salinNominalQRIS()">
+                        <i class="fa fa-copy"></i> Salin Nominal
+                    </button>
+                </div>
+
+                <!-- QRIS MASJID -->
+                <div class="qris-box">
+                    <p style="font-size: 11.5px; font-weight: 800; color: var(--islamic-green-deep); margin-bottom: 10px;">
+                        PINDAI QRIS RESMI MASJID JAMI' AL-IKHLASH
+                    </p>
+                    <img src="qris.jpg" alt="QRIS Masjid Jami' Al-Ikhlash" onerror="this.style.display='none'; document.getElementById('qris-fallback-msg').style.display='block';">
+                    <div id="qris-fallback-msg" class="qris-fallback">
+                        ⚠️ Gambar <b>qris.jpg</b> belum tersedia di server. Silakan hubungi Admin DKM (0882-2616-5425).
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <a href="qris.jpg" download="QRIS_Masjid_Jami_Al_Ikhlash.jpg" class="btn btn-outline">
+                            <i class="fa fa-download"></i> Simpan Gambar QRIS ke Galeri HP
+                        </a>
+                    </div>
+                    <p style="font-size: 10.5px; color: var(--slate-muted); margin-top: 9px; line-height: 1.45;">
+                        Buka M-Banking / DANA / GoPay / OVO / ShopeePay → Pilih Scan QRIS → Unggah dari Galeri → Masukkan nominal sesuai di atas.
+                    </p>
+                </div>
+
+                <!-- KONFIRMASI -->
+                <div style="margin-top: 14px;">
+                    <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--slate-dark);">
+                        Nama Pengirim / Aplikasi Pembayaran (Opsional)
+                    </label>
+                    <input type="text" id="input-pengirim-qris" class="form-control" placeholder="Contoh: BSI Mobile a.n. H. Ahmad / DANA" style="margin-bottom: 12px;">
+
+                    <button type="button" id="btn-kirim-konfirmasi" class="btn btn-primary" onclick="kirimKonfirmasiDonasi()">
+                        <i class="fa fa-check-circle"></i> Saya Sudah Bayar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBUSdGMAK1snoB8berOI2MOePu49iCWuqM",
+        authDomain: "kasmasjid-alikhlash.firebaseapp.com",
+        projectId: "kasmasjid-alikhlash",
+        storageBucket: "kasmasjid-alikhlash.firebasestorage.app",
+        messagingSenderId: "1094773543583",
+        appId: "1:1094773543583:web:39c8d2a9515d8446ce88aa"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const NO_WA_ADMIN = "6288226165425";
+    const NAMA_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    let donaturAktif = null;
+    let bulanDipilih = [];
+    let modeNominal = 'komitmen'; // 'komitmen' | 'preset' | 'manual'
+    let nominalSatuanPreset = 0;
+
+    function formatRp(n) {
+        return new Intl.NumberFormat('id-ID').format(n || 0);
+    }
+
+    function escapeHTML(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const selectThn = document.getElementById('select-tahun-donatur');
+        const curY = new Date().getFullYear();
+        for (let y = curY + 1; y >= curY - 1; y--) {
+            selectThn.innerHTML += `<option value="${y}" ${y === curY ? 'selected' : ''}>${y}</option>`;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const kodeParam = params.get('donatur') || params.get('kode');
+        if (kodeParam) {
+            const kodeBersih = kodeParam.trim().toUpperCase();
+            document.getElementById('input-cari-donatur').value = kodeBersih;
+            muatDataDonatur(kodeBersih);
+        }
+    });
+
+    window.cariDonaturManual = function() {
+        const input = document.getElementById('input-cari-donatur').value.trim().toUpperCase();
+        if (!input) {
+            Swal.fire('Perhatian', 'Masukkan ID Donatur Anda (contoh: DNT-001).', 'warning');
+            return;
+        }
+        muatDataDonatur(input);
+    }
+
+    async function muatDataDonatur(kodeCari) {
+        document.getElementById('card-loading').style.display = 'block';
+        document.getElementById('area-portal-donatur').style.display = 'none';
+
+        try {
+            const snap = await getDoc(doc(db, "donatur_public", kodeCari));
+            if (!snap.exists()) {
+                document.getElementById('card-loading').style.display = 'none';
+                Swal.fire('Tidak Ditemukan', `ID Donatur "${escapeHTML(kodeCari)}" tidak terdaftar. Pastikan penulisan benar (contoh: DNT-001).`, 'error');
+                return;
+            }
+
+            donaturAktif = snap.data();
+
+            // Cek apakah ada antrean konfirmasi PENDING milik donatur ini
+            const qPending = query(
+                collection(db, "pending_qris_donatur"),
+                where("kode", "==", donaturAktif.kode),
+                where("status", "==", "PENDING")
+            );
+            const pendingSnap = await getDocs(qPending);
+            const pendingList = [];
+            pendingSnap.forEach(d => pendingList.push(d.data()));
+
+            document.getElementById('card-loading').style.display = 'none';
+            renderHalamanDonatur(pendingList);
+        } catch (err) {
+            document.getElementById('card-loading').style.display = 'none';
+            Swal.fire('Kendala Koneksi', 'Gagal memuat data dari server: ' + err.message, 'error');
+        }
+    }
+
+    function renderHalamanDonatur(pendingList) {
+        document.getElementById('area-portal-donatur').style.display = 'block';
+
+        document.getElementById('disp-kode').innerText = donaturAktif.kode;
+        document.getElementById('disp-nama').innerText = donaturAktif.nama;
+        document.getElementById('disp-rekening').innerText = `Kas ${donaturAktif.rekening || 'Umum'}`;
+        document.getElementById('disp-komitmen').innerText = `Rp ${formatRp(donaturAktif.nominal_komitmen || 100000)} / bulan`;
+
+        // Info antrean pending jika sudah konfirmasi
+        const cardPending = document.getElementById('card-pending-info');
+        if (pendingList.length > 0) {
+            const p = pendingList[pendingList.length - 1];
+            cardPending.style.display = 'block';
+            document.getElementById('teks-pending-info').innerHTML =
+                `Konfirmasi infak sebesar <b>Rp ${formatRp(p.total_transfer)}</b> untuk <b>${escapeHTML(p.bulan_label || '-')}</b> telah diterima dan sedang diverifikasi oleh Bendahara DKM.`;
+        } else {
+            cardPending.style.display = 'none';
+        }
+
+        // Otomatis centang bulan berjalan (atau bulan berikutnya jika bulan ini sudah lunas)
+        const now = new Date();
+        const curY = now.getFullYear();
+        const curM = now.getMonth() + 1;
+        const curKey = `${curY}-${String(curM).padStart(2, '0')}`;
+        const listLunas = Array.isArray(donaturAktif.bulan_lunas) ? donaturAktif.bulan_lunas : [];
+
+        const badgeStatus = document.getElementById('badge-status-bulan-ini');
+        if (listLunas.includes(curKey)) {
+            badgeStatus.className = 'badge badge-lunas';
+            badgeStatus.innerText = 'BULAN INI LUNAS';
+        } else {
+            badgeStatus.className = 'badge badge-belum';
+            badgeStatus.innerText = 'WAKTUNYA INFAK';
+        }
+
+        bulanDipilih = [];
+        if (!listLunas.includes(curKey)) {
+            bulanDipilih.push(curKey);
+        } else {
+            for (let m = curM + 1; m <= 12; m++) {
+                const nextKey = `${curY}-${String(m).padStart(2, '0')}`;
+                if (!listLunas.includes(nextKey)) {
+                    bulanDipilih.push(nextKey);
+                    break;
+                }
+            }
+        }
+
+        modeNominal = 'komitmen';
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-preset-komitmen').classList.add('active');
+
+        renderBulanGrid();
+    }
+
+    window.renderBulanGrid = function() {
+        const grid = document.getElementById('grid-bulan-donatur');
+        const thn = parseInt(document.getElementById('select-tahun-donatur').value, 10);
+        const listLunas = Array.isArray(donaturAktif.bulan_lunas) ? donaturAktif.bulan_lunas : [];
+
+        grid.innerHTML = '';
+        for (let m = 1; m <= 12; m++) {
+            const key = `${thn}-${String(m).padStart(2, '0')}`;
+            const isPaid = listLunas.includes(key);
+            const isChecked = bulanDipilih.includes(key);
+
+            if (isPaid) {
+                grid.innerHTML += `
+                    <div class="bulan-item lunas">
+                        <div class="bulan-left"><span>✅</span><span>${NAMA_BULAN[m - 1]}</span></div>
+                        <span class="badge badge-lunas" style="font-size:9px;">LUNAS</span>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML += `
+                    <label class="bulan-item ${isChecked ? 'dipilih' : ''}">
+                        <div class="bulan-left">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleBulan('${key}', this.checked)">
+                            <span>${NAMA_BULAN[m - 1]}</span>
+                        </div>
+                        <span style="font-size:10px; color:var(--slate-muted);">${thn}</span>
+                    </label>
+                `;
+            }
+        }
+
+        hitungTotalDonasi();
+    }
+
+    window.toggleBulan = function(key, checked) {
+        if (checked) {
+            if (!bulanDipilih.includes(key)) bulanDipilih.push(key);
+        } else {
+            bulanDipilih = bulanDipilih.filter(k => k !== key);
+        }
+        bulanDipilih.sort();
+        renderBulanGrid();
+    }
+
+    window.pilihNominalPreset = function(nilai, btnEl) {
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+
+        if (nilai === 'komitmen') {
+            modeNominal = 'komitmen';
+        } else {
+            modeNominal = 'preset';
+            nominalSatuanPreset = parseInt(nilai, 10);
+        }
+        hitungTotalDonasi();
+    }
+
+    window.onInputManualNominal = function() {
+        modeNominal = 'manual';
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+        updateTampilanTotal();
+    }
+
+    function hitungTotalDonasi() {
+        const blokQris = document.getElementById('blok-pembayaran-qris');
+        if (bulanDipilih.length === 0) {
+            blokQris.style.display = 'none';
+            return;
+        }
+        blokQris.style.display = 'block';
+
+        const inputNom = document.getElementById('input-nominal-donasi');
+        if (modeNominal === 'komitmen') {
+            const komitmen = parseInt(donaturAktif.nominal_komitmen, 10) || 100000;
+            inputNom.value = komitmen * bulanDipilih.length;
+        } else if (modeNominal === 'preset') {
+            inputNom.value = nominalSatuanPreset * bulanDipilih.length;
+        }
+        updateTampilanTotal();
+    }
+
+    function formatDaftarBulanLabel(keys) {
+        return keys.map(k => {
+            const [y, m] = k.split('-');
+            return `${NAMA_BULAN[parseInt(m, 10) - 1]} ${y}`;
+        }).join(', ');
+    }
+
+    function updateTampilanTotal() {
+        const total = parseInt(document.getElementById('input-nominal-donasi').value, 10) || 0;
+        const labelBulan = formatDaftarBulanLabel(bulanDipilih);
+        document.getElementById('disp-total-qris').innerText = `Rp ${formatRp(total)}`;
+        document.getElementById('disp-rincian-qris').innerText = `${bulanDipilih.length} Bulan (${labelBulan})`;
+    }
+
+    window.salinNominalQRIS = function() {
+        const total = parseInt(document.getElementById('input-nominal-donasi').value, 10) || 0;
+        if (!total) return;
+        navigator.clipboard.writeText(String(total)).then(() => {
+            Swal.fire({
+                toast: true,
+                position: 'top',
+                icon: 'success',
+                title: `Nominal Rp ${formatRp(total)} disalin!`,
+                showConfirmButton: false,
+                timer: 1800
+            });
+        });
+    }
+
+    window.kirimKonfirmasiDonasi = async function() {
+        if (!donaturAktif || bulanDipilih.length === 0) {
+            Swal.fire('Perhatian', 'Silakan pilih minimal 1 bulan infak.', 'warning');
+            return;
+        }
+
+        const totalTransfer = parseInt(document.getElementById('input-nominal-donasi').value, 10) || 0;
+        if (totalTransfer < 1000) {
+            Swal.fire('Nominal Kurang', 'Masukkan nominal donasi minimal Rp 1.000.', 'warning');
+            return;
+        }
+
+        const labelBulan = formatDaftarBulanLabel(bulanDipilih);
+        const konfirm = await Swal.fire({
+            title: 'Konfirmasi Pembayaran QRIS?',
+            html: `Pastikan Bapak/Ibu telah menyelesaikan scan QRIS sebesar:<br><b style="font-size:20px; color:#064e3b;">Rp ${formatRp(totalTransfer)}</b><br><small style="color:#64748b;">Periode: ${escapeHTML(labelBulan)}</small>`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#0f766e',
+            confirmButtonText: 'Ya, Sudah Bayar',
+            cancelButtonText: 'Batal'
+        });
+
+        if (!konfirm.isConfirmed) return;
+
+        const btn = document.getElementById('btn-kirim-konfirmasi');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Mengirim Konfirmasi...';
+
+        const catatan = document.getElementById('input-pengirim-qris').value.trim();
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        try {
+            await addDoc(collection(db, "pending_qris_donatur"), {
+                kode: donaturAktif.kode,
+                nama: donaturAktif.nama,
+                rekening: donaturAktif.rekening || 'Umum',
+                bulan_keys: bulanDipilih,
+                bulan_label: labelBulan,
+                total_transfer: totalTransfer,
+                tanggal_bayar: todayStr,
+                waktu_konfirmasi: new Date().toISOString(),
+                catatan_donatur: catatan || '-',
+                status: 'PENDING'
+            });
+
+            const pesanWA =
+                `Assalamu’alaikum Wr. Wb. Admin DKM Masjid Jami' Al-Ikhlash,\n\n` +
+                `Saya telah menyalurkan infak rutin Donatur Tetap melalui *QRIS Masjid* dengan rincian:\n` +
+                `• ID Donatur: *${donaturAktif.kode}*\n` +
+                `• Nama: *${donaturAktif.nama}*\n` +
+                `• Periode: *${labelBulan}*\n` +
+                `• Nominal: *Rp ${formatRp(totalTransfer)}*\n` +
+                (catatan ? `• Pengirim: ${catatan}\n` : '') +
+                `\nMohon dicek mutasinya untuk verifikasi pencatatan. Jazakumullah khairan.`;
+
+            const linkWA = `https://wa.me/${NO_WA_ADMIN}?text=${encodeURIComponent(pesanWA)}`;
+
+            await Swal.fire({
+                title: 'Jazakumullah Khairan!',
+                html: 'Konfirmasi infak Anda sudah masuk ke antrean <b>Verifikasi Bendahara</b>. Silakan lanjutkan kirim notifikasi WhatsApp ke Admin DKM.',
+                icon: 'success',
+                confirmButtonText: '📲 Kirim Notif WA ke Admin',
+                confirmButtonColor: '#25d366',
+                showCancelButton: true,
+                cancelButtonText: 'Selesai'
+            }).then((res) => {
+                if (res.isConfirmed) {
+                    window.open(linkWA, '_blank');
+                }
+            });
+
+            muatDataDonatur(donaturAktif.kode);
+        } catch (err) {
+            Swal.fire('Gagal Mengirim', 'Terjadi kendala koneksi: ' + err.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa fa-check-circle"></i> Saya Sudah Bayar';
+        }
+    }
+</script>
+</body>
+</html>
