@@ -39,7 +39,7 @@
             color: var(--slate-dark);
             min-height: 100vh;
             padding: 20px;
-            padding-bottom: 100px;
+            padding-bottom: 105px;
         }
 
         /* --- LOGIN SCREEN SECURITY --- */
@@ -64,13 +64,13 @@
         .header-brand { display: flex; align-items: center; gap: 16px; }
         .header-logo-img { width: 52px; height: 52px; border-radius: 16px; object-fit: cover; box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2); border: 2px solid var(--islamic-green-mint); }
         .header-text h1 { font-family: 'Cinzel', serif; font-size: 19px; font-weight: 800; color: var(--islamic-green-deep); }
-        .header-text p { font-size: 12px; color: var(--slate-muted); margin-top: 3px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .header-text p { font-size: 12px; color: var(--slate-muted); margin-top: 3px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .header-actions { display: flex; gap: 10px; align-items: center; }
         .btn-logout { background: #fef2f2; color: #ef4444; width: 42px; height: 42px; border-radius: 14px; border: none; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
         .btn-logout:hover { background: #fee2e2; }
 
         /* --- REALTIME CLOUD STATUS BADGE --- */
-        .cloud-status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; margin-left: 8px; }
+        .cloud-status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
         .cloud-status-badge.offline { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
         .cloud-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite; }
         .cloud-status-badge.offline .cloud-dot { background: #ef4444; animation: none; }
@@ -91,14 +91,23 @@
         /* --- NAVIGASI UTAMA (BOTTOM NAV MOBILE) --- */
         .mobile-bottom-nav {
             position: fixed; bottom: 0; left: 0; width: 100%;
-            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); box-shadow: 0 -10px 30px rgba(0,0,0,0.08);
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(15px); box-shadow: 0 -10px 30px rgba(0,0,0,0.08);
             display: flex; justify-content: space-around; align-items: center;
-            padding: 15px 5px 25px 5px; z-index: 1000; border-top-left-radius: 30px; border-top-right-radius: 30px; border-top: 1px solid rgba(255,255,255,0.5);
+            padding: 14px 4px 22px 4px; z-index: 1000; border-top-left-radius: 30px; border-top-right-radius: 30px; border-top: 1px solid rgba(255,255,255,0.5);
         }
-        .mobile-bottom-nav .btn-nav { flex-direction: column; padding: 0; border: none; background: transparent; color: #94a3b8; border-radius: 0; box-shadow: none; font-size: 11px; gap: 6px; flex: 1; font-weight: 700; }
-        .mobile-bottom-nav .btn-nav i { font-size: 22px; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .mobile-bottom-nav .btn-nav { flex-direction: column; padding: 0; border: none; background: transparent; color: #94a3b8; border-radius: 0; box-shadow: none; font-size: 10.5px; gap: 5px; flex: 1; font-weight: 700; position: relative; }
+        .mobile-bottom-nav .btn-nav i { font-size: 20px; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .mobile-bottom-nav .btn-nav.active { color: var(--islamic-green-deep); }
         .mobile-bottom-nav .btn-nav.active i { transform: translateY(-4px) scale(1.1); color: var(--islamic-green-mint); }
+
+        .nav-notif-badge {
+            position: absolute; top: -5px; right: 16%;
+            background: #ef4444; color: #ffffff;
+            font-size: 9.5px; font-weight: 800;
+            padding: 1px 6px; border-radius: 99px;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+            display: none;
+        }
 
         .operator-input { padding: 12px 15px; border-radius: 14px; border: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; outline: none; background: white; min-width: 150px; }
 
@@ -126,10 +135,10 @@
         
         .txt-in { color: #10b981 !important; } .txt-out { color: #ef4444 !important; }
 
-        .section-title { font-size: 16px; font-weight: 800; color: var(--slate-dark); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 0.5px;}
+        .section-title { font-size: 16px; font-weight: 800; color: var(--slate-dark); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 0.5px; flex-wrap: wrap; }
         .section-title i { color: var(--islamic-green-mint); }
 
-        .workspace-banking-card { background: white; border-radius: var(--radius-premium); padding: 28px 24px; box-shadow: var(--banking-shadow); border: 1px solid #f1f5f9; margin-bottom: 25px; }
+        .workspace-banking-card { background: white; border-radius: var(--radius-premium); padding: 26px 22px; box-shadow: var(--banking-shadow); border: 1px solid #f1f5f9; margin-bottom: 25px; }
         
         .filter-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; background: #f8fafc; padding: 18px; border-radius: var(--radius-premium); border: 1px solid #e2e8f0; }
         .filter-controls select, .filter-controls input { width: 100%; padding: 15px; border-radius: 14px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: 600; outline: none; background: white; appearance: none; }
@@ -146,6 +155,170 @@
         .form-group label { font-size: 12px; font-weight: 700; color: var(--slate-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .form-group input, .form-group select { padding: 16px; border-radius: 14px; border: 1px solid #cbd5e1; outline: none; font-weight: 700; font-size: 15px; background: #f8fafc; transition: 0.2s; }
         .form-group input:focus, .form-group select:focus { background: white; border-color: var(--islamic-green-mint); box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1); }
+
+        /* --- DONATUR TETAP & ANTREAN QRIS STYLES --- */
+        .preset-nominal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .btn-preset-nom {
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--slate-dark);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-preset-nom.active, .btn-preset-nom:hover {
+            background: #ecfdf5;
+            border-color: var(--islamic-green-mint);
+            color: var(--islamic-green-deep);
+        }
+
+        .qris-antrean-card {
+            background: #ffffff;
+            border: 1px solid #fde68a;
+            border-left: 5px solid #d97706;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+        }
+        .qris-antrean-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .qris-nominal-badge {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .donatur-item-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .donatur-item-card.jatuh-tempo {
+            border-left: 5px solid #f59e0b;
+        }
+        .donatur-item-card.sudah-lunas {
+            border-left: 5px solid #10b981;
+        }
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .badge-lunas { background: #dcfce7; color: #166534; }
+        .badge-belum { background: #fef3c7; color: #92400e; }
+        .badge-rek { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+        .mini-bulan-strip {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin: 12px 0;
+        }
+        .mini-bulan-cell {
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 5px 2px;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #94a3b8;
+            border: 1px solid #e2e8f0;
+        }
+        .mini-bulan-cell.paid {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #a7f3d0;
+        }
+        .mini-bulan-cell.current-due {
+            background: #fffbeb;
+            color: #b45309;
+            border-color: #fcd34d;
+        }
+
+        .donatur-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-wa-donatur {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            flex: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-tunai-donatur {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            flex: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        /* MODAL WHATSAPP & TUNAI */
+        .custom-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .custom-modal-box {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            width: 100%;
+            max-width: 430px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            animation: fadeIn 0.25s ease-out;
+        }
 
         /* DJP SPT STYLES */
         .spt-box { background: white; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.02);}
@@ -180,7 +353,7 @@
             #tbody-latest td:nth-child(5), #tbody-audit td:nth-child(5) { width: auto !important; position: absolute; right: 18px; top: 18px; font-size: 15px; font-weight: 800; order: 99; }
 
             #tbody-bukukas tr { align-items: flex-start; }
-            #tbody-bukukas td:nth-child(2) { width: 40px !important; order: 0; } /* Checkbox */
+            #tbody-bukukas td:nth-child(2) { width: 40px !important; order: 0; }
             #tbody-bukukas td:nth-child(3) { font-size: 15px; font-weight: 800; order: 1; margin-bottom: 10px; color: var(--slate-dark); width: calc(100% - 40px) !important; } 
             #tbody-bukukas td:nth-child(1) { font-size: 12px; color: var(--slate-muted); order: 2; margin-bottom: 15px; border-bottom: 1px dashed #e2e8f0 !important; padding-bottom: 12px !important; font-weight: 600; } 
             #tbody-bukukas td.col-rekening { display: none !important; }
@@ -276,22 +449,26 @@
         </div>
         <div class="marquee-container">
             <span class="marquee-text">
-                Al-Ikhlash Financial Core System <i class="fa fa-shield-alt"></i> Secure Firebase Cloud & RR Software By A.HR <i class="fa fa-star-and-crescent"></i> Al-Ikhlash Financial Core System
+                Al-Ikhlash Financial Core System <i class="fa fa-shield-alt"></i> Secure Firebase Cloud & Portal Donatur QRIS <i class="fa fa-star-and-crescent"></i> Al-Ikhlash Financial Core System
             </span>
         </div>
     </div>
 
     <!-- GRUP 1: Bottom Nav (Mobile) -->
     <div class="mobile-bottom-nav no-print">
-        <button class="btn-nav active" onclick="switchView('dashboard')"><i class="fa fa-home"></i> <span>Dashboard</span></button>
-        <button class="btn-nav" onclick="switchView('input')"><i class="fa fa-plus-circle"></i> <span>Transaksi</span></button>
-        <button class="btn-nav" onclick="switchView('bukukas')"><i class="fa fa-book"></i> <span>Buku Kas</span></button>
-        <button class="btn-nav" onclick="switchView('djp')"><i class="fa fa-file-invoice-dollar"></i> <span>DJP SPT</span></button>
+        <button class="btn-nav active" data-view="dashboard" onclick="switchView('dashboard', this)"><i class="fa fa-home"></i> <span>Dashboard</span></button>
+        <button class="btn-nav" data-view="input" onclick="switchView('input', this)"><i class="fa fa-plus-circle"></i> <span>Transaksi</span></button>
+        <button class="btn-nav" data-view="donatur" onclick="switchView('donatur', this)">
+            <span id="badge-nav-donatur" class="nav-notif-badge">0</span>
+            <i class="fa fa-hand-holding-heart"></i> <span>Donatur</span>
+        </button>
+        <button class="btn-nav" data-view="bukukas" onclick="switchView('bukukas', this)"><i class="fa fa-book"></i> <span>Buku Kas</span></button>
+        <button class="btn-nav" data-view="djp" onclick="switchView('djp', this)"><i class="fa fa-file-invoice-dollar"></i> <span>DJP SPT</span></button>
     </div>
 
     <!-- GRUP 2: Scrollable Top Menu -->
     <div class="nav-bar-tools no-print">
-        <button class="btn-nav" onclick="switchView('audit')"><i class="fa fa-history"></i> Log Audit</button>
+        <button class="btn-nav" data-view="audit" onclick="switchView('audit', this)"><i class="fa fa-history"></i> Log Audit</button>
         <button class="btn-nav" onclick="healthCheck()"><i class="fa fa-stethoscope"></i> Cek Sistem</button>
         <input type="text" id="input-operator" class="operator-input" placeholder="Ubah Operator..." oninput="updateOperator()" value="Sekretaris">
         <button class="btn-nav" onclick="backupJSON()"><i class="fa fa-database"></i> Backup Data</button>
@@ -301,6 +478,15 @@
 
     <!-- VIEW DASHBOARD -->
     <div id="view-dashboard" class="view-section active no-print">
+        <!-- BANNER NOTIFIKASI JIKA ADA KONFIRMASI DONATUR PENDING -->
+        <div id="dash-banner-pending-donatur" style="display:none; background:#fffbeb; border:1px solid #fde68a; border-left:5px solid #d97706; padding:16px 18px; border-radius:18px; margin-bottom:20px; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+                <div style="font-size:13px; font-weight:800; color:#92400e;"><i class="fa fa-bell"></i> Konfirmasi Donasi QRIS Baru!</div>
+                <div id="dash-banner-pending-text" style="font-size:12px; color:#78350f; margin-top:2px;">Ada donatur menunggu verifikasi ACC 1-Klik.</div>
+            </div>
+            <button onclick="switchView('donatur')" style="background:#d97706; color:white; border:none; padding:10px 14px; border-radius:12px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;">Cek Antrean</button>
+        </div>
+
         <div class="section-title"><i class="fa fa-wallet"></i> Saldo Kas Terkini (Realtime Cloud)</div>
         <div class="dashboard-main-balances">
             <div class="account-card card-umum">
@@ -362,6 +548,120 @@
                 <button class="btn-action" id="btn-simpan" onclick="simpanTransaksi()"><i class="fa fa-check-circle"></i> Simpan ke Cloud</button>
                 <button class="btn-warning" id="btn-batal-edit" style="display:none;" onclick="batalEditMode()"><i class="fa fa-times"></i> Batal Edit</button>
             </div>
+        </div>
+    </div>
+
+    <!-- VIEW DONATUR TETAP BULANAN -->
+    <div id="view-donatur" class="view-section no-print">
+
+        <!-- 1. PANEL ANTREAN VERIFIKASI QRIS (ACC 1-KLIK) -->
+        <div class="workspace-banking-card" style="background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706;">
+            <div class="section-title" style="color: #92400e; justify-content: space-between;">
+                <span><i class="fa fa-qrcode" style="color: #d97706;"></i> Antrean Verifikasi QRIS (ACC 1-Klik)</span>
+                <span id="badge-antrean-donatur" class="badge-pill badge-belum">0 Pending</span>
+            </div>
+            <p style="font-size: 12px; color: #78350f; margin-bottom: 14px; line-height: 1.45;">
+                Cocokkan mutasi QRIS yang masuk, lalu tekan <b>ACC 1-Klik</b>. Sistem otomatis melunaskan bulan donasi dan mencatat pemasukan ke Buku Kas.
+            </p>
+            <div id="list-antrean-qris-donatur">
+                <div style="background: white; border-radius: 14px; padding: 16px; text-align: center; font-size: 12px; color: var(--slate-muted); border: 1px dashed #cbd5e1;">
+                    <i class="fa fa-check-circle" style="color: #10b981;"></i> Belum ada konfirmasi transfer QRIS yang menunggu verifikasi.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. FORMULIR REGISTRASI / EDIT DONATUR TETAP -->
+        <div class="workspace-banking-card">
+            <div class="section-title" id="judul-form-donatur"><i class="fa fa-user-plus"></i> Registrasi Donatur Tetap Bulanan</div>
+            <input type="hidden" id="form-donatur-edit-id">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>ID Donatur (Otomatis)</label>
+                    <input type="text" id="form-donatur-kode" readonly style="background: #e2e8f0; color: var(--islamic-green-deep);">
+                </div>
+                <div class="form-group">
+                    <label>Nama Donatur / Muhsinin *</label>
+                    <input type="text" id="form-donatur-nama" placeholder="Contoh: Bpk. H. Ahmad">
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp *</label>
+                    <input type="tel" id="form-donatur-wa" placeholder="Contoh: 08123456789">
+                </div>
+                <div class="form-group">
+                    <label>Pos Rekening Penyaluran</label>
+                    <select id="form-donatur-rekening">
+                        <option value="Umum">Kas Umum</option>
+                        <option value="Renovasi">Kas Renovasi Pembangunan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nominal Komitmen Bulanan (Pilih atau Ketik Manual)</label>
+                    <div class="preset-nominal-grid">
+                        <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(100000, this)">Rp 100.000</button>
+                        <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(200000, this)">Rp 200.000</button>
+                        <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(300000, this)">Rp 300.000</button>
+                        <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(400000, this)">Rp 400.000</button>
+                        <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(500000, this)">Rp 500.000</button>
+                        <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(0, this)">Ketik Manual</button>
+                    </div>
+                    <input type="number" id="form-donatur-nominal" placeholder="Masukkan nominal komitmen (Rp)..." min="1000" value="100000">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Pengingat Rutin Setiap Bulan (1 - 28)</label>
+                    <input type="number" id="form-donatur-tgl-ingat" min="1" max="28" value="1">
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn-action" id="btn-simpan-donatur" onclick="simpanDonatur()"><i class="fa fa-save"></i> Simpan Data Donatur</button>
+                <button class="btn-warning" id="btn-batal-donatur" style="display:none;" onclick="batalEditDonatur()"><i class="fa fa-times"></i> Batal Edit</button>
+            </div>
+        </div>
+
+        <!-- 3. MONITORING & DAFTAR DONATUR TETAP -->
+        <div class="workspace-banking-card">
+            <div class="section-title" style="justify-content: space-between;">
+                <span><i class="fa fa-users"></i> Daftar Donatur Tetap</span>
+                <button type="button" onclick="salinLinkPortalUmum()" style="background:#f1f5f9; color:var(--islamic-green-deep); border:1px solid #cbd5e1; padding:6px 12px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer;">
+                    <i class="fa fa-link"></i> Salin Link Portal
+                </button>
+            </div>
+
+            <!-- RINGKASAN BULAN TERPILIH -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 8px; border-radius: 14px; text-align: center;">
+                    <span style="font-size: 10px; font-weight: 700; color: var(--slate-muted); display: block;">TOTAL DONATUR</span>
+                    <b id="stat-donatur-total" style="font-size: 18px; color: var(--slate-dark);">0</b>
+                </div>
+                <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 8px; border-radius: 14px; text-align: center;">
+                    <span style="font-size: 10px; font-weight: 700; color: #047857; display: block;">SUDAH DONASI</span>
+                    <b id="stat-donatur-lunas" style="font-size: 18px; color: #065f46;">0</b>
+                </div>
+                <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px 8px; border-radius: 14px; text-align: center;">
+                    <span style="font-size: 10px; font-weight: 700; color: #b45309; display: block;">PERLU PENGINGAT</span>
+                    <b id="stat-donatur-belum" style="font-size: 18px; color: #92400e;">0</b>
+                </div>
+            </div>
+
+            <!-- FILTER MONITORING -->
+            <div class="filter-controls" style="margin-bottom: 18px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <select id="filter-donatur-bulan" onchange="renderDonaturView()">
+                        <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+                        <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+                        <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+                        <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                    </select>
+                    <select id="filter-donatur-tahun" onchange="renderDonaturView()"></select>
+                </div>
+                <select id="filter-donatur-status" onchange="renderDonaturView()">
+                    <option value="SEMUA">Semua Status Bulan Ini</option>
+                    <option value="BELUM">Belum Donasi (Perlu Pengingat)</option>
+                    <option value="LUNAS">Sudah Donasi (Lunas)</option>
+                </select>
+                <input type="text" id="filter-donatur-search" placeholder="Cari ID atau Nama Donatur..." oninput="renderDonaturView()">
+            </div>
+
+            <div id="list-donatur-container"></div>
         </div>
     </div>
 
@@ -578,10 +878,40 @@
 
 </div>
 
+<!-- MODAL NOTIFIKASI WHATSAPP DONATUR (3-IN-1) -->
+<div id="modal-wa-donatur" class="custom-modal-overlay no-print" onclick="if(event.target===this) tutupModalWADonatur()">
+    <div class="custom-modal-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="font-size:16px; font-weight:800; color:var(--islamic-green-deep);"><i class="fab fa-whatsapp" style="color:#25d366;"></i> Kirim Notifikasi WhatsApp</h3>
+            <button onclick="tutupModalWADonatur()" style="background:#f1f5f9; border:none; width:32px; height:32px; border-radius:10px; cursor:pointer; font-weight:bold;">✕</button>
+        </div>
+        <p style="font-size:12px; color:var(--slate-muted); margin-bottom:16px;">
+            Tujuan: <b id="modal-wa-donatur-info" style="color:var(--slate-dark);"></b>
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" onclick="kirimWADonatur('reminder')" style="background:linear-gradient(135deg, #d97706 0%, #b45309 100%); color:white; border:none; padding:14px 16px; border-radius:14px; text-align:left; font-size:13px; font-weight:700; cursor:pointer;">
+                🔔 1. Auto Reminder & Link QRIS Bulanan
+                <span style="display:block; font-size:11px; font-weight:500; opacity:0.9; margin-top:2px;">Pesan pengingat awal bulan + link bayar QRIS personal</span>
+            </button>
+
+            <button type="button" onclick="kirimWADonatur('welcome')" style="background:#0284c7; color:white; border:none; padding:14px 16px; border-radius:14px; text-align:left; font-size:13px; font-weight:700; cursor:pointer;">
+                📌 2. Info Terdaftar Donatur Tetap (Welcome)
+                <span style="display:block; font-size:11px; font-weight:500; opacity:0.9; margin-top:2px;">Konfirmasi ID Donatur, komitmen & tautan pembayaran</span>
+            </button>
+
+            <button type="button" onclick="kirimWADonatur('thanks')" style="background:#059669; color:white; border:none; padding:14px 16px; border-radius:14px; text-align:left; font-size:13px; font-weight:700; cursor:pointer;">
+                ✅ 3. Bukti Penerimaan & Terima Kasih
+                <span style="display:block; font-size:11px; font-weight:500; opacity:0.9; margin-top:2px;">Ucapan jazakumullah setelah donasi masuk & di-ACC</span>
+            </button>
+        </div>
+    </div>
+</div>
+
 <!-- FIREBASE SDK & CORE APPLICATION SCRIPT -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBUSdGMAK1snoB8berOI2MOePu49iCWuqM",
@@ -596,10 +926,34 @@
     const db = getFirestore(app);
 
     const PIN_SISTEM = "070707"; 
+    const NO_WA_ADMIN_DKM = "0882-2616-5425";
+    const NAMA_BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
     window.dbKas = [];
     window.dbAudit = [];
+    window.dbDonatur = [];
+    window.dbPendingDonatur = [];
     window.operatorName = "Sekretaris";
+
     let adminChartInstance = null;
+    let donaturWATerpilih = null;
+    let donaturWABulanCustom = null;
+    let donaturWANominalCustom = null;
+
+    function escapeHTML(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function normalizeWA(val) {
+        const digits = String(val || '').replace(/\D/g, '');
+        if (!digits) return '';
+        return digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+    }
 
     window.cekLogin = function() {
         if(document.getElementById('login-pin').value === PIN_SISTEM) {
@@ -634,14 +988,25 @@
     function inisialisasiSistem() {
         let yearSel = document.getElementById('filter-tahun');
         let yearSptSel = document.getElementById('filter-tahun-spt');
+        let yearDonaturSel = document.getElementById('filter-donatur-tahun');
         let curYear = new Date().getFullYear();
-        for(let i=curYear; i>=curYear-5; i--) { 
-            yearSel.innerHTML += `<option value="${i}">${i}</option>`; 
-            yearSptSel.innerHTML += `<option value="${i}">${i}</option>`; 
+
+        yearSel.innerHTML = '';
+        yearSptSel.innerHTML = '';
+        yearDonaturSel.innerHTML = '';
+
+        for(let i = curYear + 1; i >= curYear - 5; i--) {
+            if (i <= curYear) {
+                yearSel.innerHTML += `<option value="${i}" ${i===curYear?'selected':''}>${i}</option>`; 
+                yearSptSel.innerHTML += `<option value="${i}" ${i===curYear?'selected':''}>${i}</option>`; 
+            }
+            yearDonaturSel.innerHTML += `<option value="${i}" ${i===curYear?'selected':''}>${i}</option>`;
         }
         document.getElementById('filter-bulan').value = new Date().getMonth() + 1;
+        document.getElementById('filter-donatur-bulan').value = new Date().getMonth() + 1;
         document.getElementById('form-tanggal').valueAsDate = new Date();
 
+        // Listener Transaksi Kas
         onSnapshot(collection(db, "transaksi"), (snapshot) => {
             window.dbKas = [];
             snapshot.forEach((docSnap) => {
@@ -655,6 +1020,7 @@
             console.error("Firebase sync error: ", error);
         });
 
+        // Listener Audit
         onSnapshot(collection(db, "audit"), (snapshot) => {
             window.dbAudit = [];
             snapshot.forEach((docSnap) => {
@@ -662,17 +1028,51 @@
             });
             if(document.getElementById('view-audit').classList.contains('active')) renderAudit();
         });
+
+        // Listener Master Donatur Tetap Bulanan
+        onSnapshot(collection(db, "donatur"), (snapshot) => {
+            window.dbDonatur = [];
+            snapshot.forEach((docSnap) => {
+                window.dbDonatur.push({ firebaseId: docSnap.id, ...docSnap.data() });
+            });
+            window.dbDonatur.sort((a, b) => (a.kode || '').localeCompare(b.kode || '', undefined, { numeric: true }));
+            if (!document.getElementById('form-donatur-edit-id').value) {
+                generateKodeDonaturOtomatis();
+            }
+            renderDonaturView();
+        });
+
+        // Listener Antrean QRIS Donatur (Real-time ACC 1-Klik)
+        onSnapshot(collection(db, "pending_qris_donatur"), (snapshot) => {
+            window.dbPendingDonatur = [];
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                if (data && data.status === 'PENDING') {
+                    window.dbPendingDonatur.push({ firebaseId: docSnap.id, ...data });
+                }
+            });
+            renderAntreanDonatur();
+        });
     }
 
     window.formatRp = function(angka) { return new Intl.NumberFormat('id-ID').format(angka); }
     window.updateOperator = function() { window.operatorName = document.getElementById('input-operator').value || "Sekretaris"; }
 
-    window.switchView = function(viewId) {
+    window.switchView = function(viewId, triggerEl) {
         document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.btn-nav').forEach(el => el.classList.remove('active'));
-        document.getElementById('view-' + viewId).classList.add('active');
-        event.currentTarget.classList.add('active');
+        const targetView = document.getElementById('view-' + viewId);
+        if (targetView) targetView.classList.add('active');
+
+        if (triggerEl && triggerEl.classList) {
+            triggerEl.classList.add('active');
+        } else {
+            const matchedNav = document.querySelector(`.btn-nav[data-view="${viewId}"]`);
+            if (matchedNav) matchedNav.classList.add('active');
+        }
+
         if(viewId === 'dashboard') renderDashboard();
+        if(viewId === 'donatur') { renderAntreanDonatur(); renderDonaturView(); }
         if(viewId === 'bukukas') { renderBukuKasChart(); }
         if(viewId === 'audit') renderAudit();
     }
@@ -684,6 +1084,539 @@
         try { await addDoc(collection(db, "audit"), logData); } catch(e) { console.error(e); }
     }
 
+    // =====================================================================
+    // MODUL DONATUR TETAP BULANAN & VERIFIKASI QRIS (ACC 1-KLIK)
+    // =====================================================================
+    function generateKodeDonaturOtomatis() {
+        let maxNum = 0;
+        window.dbDonatur.forEach(d => {
+            if (d.kode && d.kode.toUpperCase().startsWith('DNT-')) {
+                const num = parseInt(d.kode.replace(/\D/g, ''), 10);
+                if (!isNaN(num) && num > maxNum) maxNum = num;
+            }
+        });
+        const elKode = document.getElementById('form-donatur-kode');
+        if (elKode) elKode.value = `DNT-${String(maxNum + 1).padStart(3, '0')}`;
+    }
+
+    async function sinkronkanDonaturPublik(donaturObj) {
+        // Hanya menyalin data non-sensitif (tanpa nomor WhatsApp) untuk dibaca portal bayar.html
+        if (!donaturObj || !donaturObj.kode) return;
+        await setDoc(doc(db, "donatur_public", donaturObj.kode), {
+            kode: donaturObj.kode,
+            nama: donaturObj.nama,
+            rekening: donaturObj.rekening || 'Umum',
+            nominal_komitmen: parseInt(donaturObj.nominal_komitmen, 10) || 100000,
+            tgl_ingat: parseInt(donaturObj.tgl_ingat, 10) || 1,
+            bulan_lunas: Array.isArray(donaturObj.bulan_lunas) ? donaturObj.bulan_lunas : [],
+            updated_at: new Date().toISOString()
+        });
+    }
+
+    window.pilihPresetNominalDonatur = function(nominal, btnEl) {
+        document.querySelectorAll('.btn-preset-nom').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        const inputNom = document.getElementById('form-donatur-nominal');
+        if (nominal > 0) {
+            inputNom.value = nominal;
+        } else {
+            inputNom.value = '';
+            inputNom.focus();
+        }
+    }
+
+    window.simpanDonatur = async function() {
+        const editId = document.getElementById('form-donatur-edit-id').value;
+        const kode = document.getElementById('form-donatur-kode').value.trim().toUpperCase();
+        const nama = document.getElementById('form-donatur-nama').value.trim();
+        const wa = document.getElementById('form-donatur-wa').value.trim();
+        const rekening = document.getElementById('form-donatur-rekening').value;
+        const nominal = parseInt(document.getElementById('form-donatur-nominal').value, 10);
+        const tglIngat = Math.min(28, Math.max(1, parseInt(document.getElementById('form-donatur-tgl-ingat').value, 10) || 1));
+
+        if (!nama) { alert("Nama Donatur wajib diisi!"); return; }
+        if (!wa) { alert("Nomor WhatsApp wajib diisi!"); return; }
+        if (isNaN(nominal) || nominal <= 0) { alert("Nominal komitmen harus lebih dari Rp 0!"); return; }
+
+        try {
+            if (editId) {
+                const existing = window.dbDonatur.find(d => d.firebaseId === editId);
+                const payload = {
+                    kode: kode,
+                    nama: nama,
+                    wa: wa,
+                    rekening: rekening,
+                    nominal_komitmen: nominal,
+                    tgl_ingat: tglIngat,
+                    bulan_lunas: existing && Array.isArray(existing.bulan_lunas) ? existing.bulan_lunas : []
+                };
+                await updateDoc(doc(db, "donatur", editId), payload);
+                await sinkronkanDonaturPublik(payload);
+                catatAudit("EDIT_DONATUR", nominal, kode);
+                alert("Data Donatur berhasil diperbarui!");
+                batalEditDonatur();
+            } else {
+                if (window.dbDonatur.some(d => d.kode === kode)) {
+                    generateKodeDonaturOtomatis();
+                }
+                const kodeFinal = document.getElementById('form-donatur-kode').value.trim().toUpperCase();
+                const payload = {
+                    kode: kodeFinal,
+                    nama: nama,
+                    wa: wa,
+                    rekening: rekening,
+                    nominal_komitmen: nominal,
+                    tgl_ingat: tglIngat,
+                    bulan_lunas: [],
+                    created_at: new Date().toISOString()
+                };
+                await addDoc(collection(db, "donatur"), payload);
+                await sinkronkanDonaturPublik(payload);
+                catatAudit("TAMBAH_DONATUR", nominal, kodeFinal);
+                alert(`Donatur ${nama} (${kodeFinal}) berhasil didaftarkan!`);
+                batalEditDonatur();
+            }
+        } catch (err) {
+            alert("Gagal menyimpan data donatur: " + err.message);
+        }
+    }
+
+    window.editDonaturInit = function(firebaseId) {
+        const d = window.dbDonatur.find(item => item.firebaseId === firebaseId);
+        if (!d) return;
+        document.getElementById('form-donatur-edit-id').value = d.firebaseId;
+        document.getElementById('form-donatur-kode').value = d.kode;
+        document.getElementById('form-donatur-nama').value = d.nama;
+        document.getElementById('form-donatur-wa').value = d.wa;
+        document.getElementById('form-donatur-rekening').value = d.rekening || 'Umum';
+        document.getElementById('form-donatur-nominal').value = d.nominal_komitmen;
+        document.getElementById('form-donatur-tgl-ingat').value = d.tgl_ingat || 1;
+
+        document.getElementById('judul-form-donatur').innerHTML = `<i class="fa fa-user-edit"></i> Edit Donatur (${escapeHTML(d.kode)})`;
+        document.getElementById('btn-simpan-donatur').innerHTML = '<i class="fa fa-save"></i> Simpan Perubahan';
+        document.getElementById('btn-simpan-donatur').style.background = '#0ea5e9';
+        document.getElementById('btn-batal-donatur').style.display = 'flex';
+        document.getElementById('judul-form-donatur').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.batalEditDonatur = function() {
+        document.getElementById('form-donatur-edit-id').value = '';
+        document.getElementById('form-donatur-nama').value = '';
+        document.getElementById('form-donatur-wa').value = '';
+        document.getElementById('form-donatur-rekening').value = 'Umum';
+        document.getElementById('form-donatur-nominal').value = '100000';
+        document.getElementById('form-donatur-tgl-ingat').value = '1';
+        document.querySelectorAll('.btn-preset-nom').forEach(b => b.classList.remove('active'));
+
+        document.getElementById('judul-form-donatur').innerHTML = '<i class="fa fa-user-plus"></i> Registrasi Donatur Tetap Bulanan';
+        document.getElementById('btn-simpan-donatur').innerHTML = '<i class="fa fa-save"></i> Simpan Data Donatur';
+        document.getElementById('btn-simpan-donatur').style.background = 'linear-gradient(135deg, var(--islamic-green-mint) 0%, var(--islamic-green-deep) 100%)';
+        document.getElementById('btn-batal-donatur').style.display = 'none';
+        generateKodeDonaturOtomatis();
+    }
+
+    window.hapusDonatur = async function(firebaseId) {
+        const d = window.dbDonatur.find(item => item.firebaseId === firebaseId);
+        if (!d) return;
+        const pin = prompt(`MASUKKAN PIN UNTUK MENGHAPUS DONATUR ${d.nama} (${d.kode}):`);
+        if (pin !== PIN_SISTEM) { alert("PIN Salah. Penghapusan dibatalkan."); return; }
+        if (!confirm(`Yakin hapus ${d.nama} dari daftar donatur tetap? (Riwayat jurnal kas tetap aman)`)) return;
+
+        try {
+            await deleteDoc(doc(db, "donatur", firebaseId));
+            await deleteDoc(doc(db, "donatur_public", d.kode));
+            catatAudit("HAPUS_DONATUR", d.nominal_komitmen || 0, d.kode);
+            alert("Data donatur berhasil dihapus.");
+        } catch (err) {
+            alert("Gagal menghapus donatur: " + err.message);
+        }
+    }
+
+    function renderAntreanDonatur() {
+        const listEl = document.getElementById('list-antrean-qris-donatur');
+        const badgeTab = document.getElementById('badge-antrean-donatur');
+        const badgeNav = document.getElementById('badge-nav-donatur');
+        const dashBanner = document.getElementById('dash-banner-pending-donatur');
+        const dashBannerText = document.getElementById('dash-banner-pending-text');
+
+        const jumlah = window.dbPendingDonatur.length;
+
+        if (badgeTab) badgeTab.innerText = `${jumlah} Pending`;
+        if (badgeNav) {
+            badgeNav.innerText = jumlah;
+            badgeNav.style.display = jumlah > 0 ? 'inline-block' : 'none';
+        }
+        if (dashBanner) {
+            dashBanner.style.display = jumlah > 0 ? 'flex' : 'none';
+            if (dashBannerText && jumlah > 0) {
+                dashBannerText.innerText = `Ada ${jumlah} konfirmasi transfer QRIS donatur menunggu ACC 1-Klik.`;
+            }
+        }
+
+        if (!listEl) return;
+        if (jumlah === 0) {
+            listEl.innerHTML = `
+                <div style="background: white; border-radius: 14px; padding: 16px; text-align: center; font-size: 12px; color: var(--slate-muted); border: 1px dashed #cbd5e1;">
+                    <i class="fa fa-check-circle" style="color: #10b981;"></i> Belum ada konfirmasi transfer QRIS yang menunggu verifikasi.
+                </div>
+            `;
+            return;
+        }
+
+        const sorted = [...window.dbPendingDonatur].sort((a, b) => new Date(b.waktu_konfirmasi || 0) - new Date(a.waktu_konfirmasi || 0));
+        listEl.innerHTML = '';
+
+        sorted.forEach(item => {
+            const totalTransfer = parseInt(item.total_transfer, 10) || 0;
+            const waktuTampil = item.waktu_konfirmasi
+                ? new Date(item.waktu_konfirmasi).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                : (item.tanggal_bayar || '-');
+
+            listEl.innerHTML += `
+                <div class="qris-antrean-card">
+                    <div class="qris-antrean-top">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 800; color: var(--slate-dark);">
+                                ${escapeHTML(item.kode)} • ${escapeHTML(item.nama || 'Donatur')}
+                            </div>
+                            <div style="font-size: 12px; color: var(--islamic-green-deep); font-weight: 700; margin-top: 3px;">
+                                <i class="fa fa-calendar-check"></i> ${escapeHTML(item.bulan_label || '-')} • Kas ${escapeHTML(item.rekening || 'Umum')}
+                            </div>
+                            <div style="font-size: 11px; color: var(--slate-muted); margin-top: 3px;">
+                                <i class="fa fa-clock"></i> ${escapeHTML(waktuTampil)} ${item.catatan_donatur && item.catatan_donatur !== '-' ? '• Pengirim: <b>' + escapeHTML(item.catatan_donatur) + '</b>' : ''}
+                            </div>
+                        </div>
+                        <div class="qris-nominal-badge">Rp ${formatRp(totalTransfer)}</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <button type="button" class="btn-sm" style="background: #10b981; flex: 2; padding: 12px;" onclick="accPendingDonasi('${item.firebaseId}')">
+                            <i class="fa fa-check-circle"></i> ACC 1-Klik (Lunas)
+                        </button>
+                        <button type="button" class="btn-sm bg-red" style="flex: 1; padding: 12px;" onclick="tolakPendingDonasi('${item.firebaseId}')">
+                            <i class="fa fa-times"></i> Tolak
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    window.accPendingDonasi = async function(pendingId) {
+        const item = window.dbPendingDonatur.find(p => p.firebaseId === pendingId);
+        if (!item) return;
+
+        const totalTransfer = parseInt(item.total_transfer, 10) || 0;
+        const bulanKeys = Array.isArray(item.bulan_keys) ? item.bulan_keys : [];
+        const bulanLabel = item.bulan_label || bulanKeys.join(', ');
+        const rekening = item.rekening || 'Umum';
+        const tglBayar = item.tanggal_bayar || new Date().toISOString().split('T')[0];
+
+        const ok = confirm(
+            `KONFIRMASI ACC 1-KLIK:\n\n` +
+            `Donatur: ${item.nama} (${item.kode})\n` +
+            `Periode: ${bulanLabel}\n` +
+            `Nominal Mutasi QRIS: Rp ${formatRp(totalTransfer)}\n` +
+            `Masuk ke Rekening: Kas ${rekening}\n\n` +
+            `Klik OK jika dana sudah masuk mutasi QRIS masjid.`
+        );
+        if (!ok) return;
+
+        try {
+            // 1. Update status bulan lunas pada profil donatur & donatur_public
+            const donaturDoc = window.dbDonatur.find(d => d.kode === item.kode);
+            if (donaturDoc) {
+                const existingLunas = Array.isArray(donaturDoc.bulan_lunas) ? donaturDoc.bulan_lunas : [];
+                const mergedLunas = Array.from(new Set([...existingLunas, ...bulanKeys])).sort();
+                await updateDoc(doc(db, "donatur", donaturDoc.firebaseId), { bulan_lunas: mergedLunas });
+                await sinkronkanDonaturPublik({ ...donaturDoc, bulan_lunas: mergedLunas });
+            }
+
+            // 2. Catat otomatis ke Buku Kas (koleksi transaksi) sebagai 1 baris bulat
+            const newTxId = 'TX' + Date.now();
+            await addDoc(collection(db, "transaksi"), {
+                id: newTxId,
+                tanggal: tglBayar,
+                jenis: 'Masuk',
+                rekening: rekening,
+                nominal: totalTransfer,
+                uraian: `Donasi Tetap ${item.kode} - ${item.nama} (${bulanLabel})`
+            });
+
+            // 3. Catat log audit & hapus dari antrean pending
+            await catatAudit('ACC_DONASI', totalTransfer, item.kode);
+            await deleteDoc(doc(db, "pending_qris_donatur", pendingId));
+
+            if (donaturDoc && confirm(`Berhasil di-ACC & masuk ke Kas ${rekening}!\n\nKirim bukti terima kasih ke WhatsApp ${donaturDoc.nama} sekarang?`)) {
+                donaturWATerpilih = donaturDoc;
+                donaturWABulanCustom = bulanLabel;
+                donaturWANominalCustom = totalTransfer;
+                kirimWADonatur('thanks');
+            }
+        } catch (err) {
+            alert("Gagal memproses ACC Donasi: " + err.message);
+        }
+    }
+
+    window.tolakPendingDonasi = async function(pendingId) {
+        const item = window.dbPendingDonatur.find(p => p.firebaseId === pendingId);
+        if (!item) return;
+        if (!confirm(`Hapus/tolak antrean konfirmasi dari ${item.nama} (${item.kode}) sebesar Rp ${formatRp(item.total_transfer)}?`)) return;
+        try {
+            await deleteDoc(doc(db, "pending_qris_donatur", pendingId));
+        } catch (err) {
+            alert("Gagal menghapus antrean: " + err.message);
+        }
+    }
+
+    window.tandaiLunasTunaiDonatur = async function(firebaseId) {
+        const d = window.dbDonatur.find(item => item.firebaseId === firebaseId);
+        if (!d) return;
+
+        const bln = parseInt(document.getElementById('filter-donatur-bulan').value, 10);
+        const thn = parseInt(document.getElementById('filter-donatur-tahun').value, 10);
+        const bulanKey = `${thn}-${String(bln).padStart(2, '0')}`;
+        const bulanNama = `${NAMA_BULAN_ID[bln - 1]} ${thn}`;
+
+        const inputNomStr = prompt(
+            `CATAT DONASI TUNAI / LANGSUNG\n\n` +
+            `Donatur: ${d.nama} (${d.kode})\n` +
+            `Periode: ${bulanNama}\n` +
+            `Masukkan nominal yang diterima (Rp):`,
+            d.nominal_komitmen || 100000
+        );
+        if (inputNomStr === null) return;
+        const nominal = parseInt(inputNomStr.replace(/\D/g, ''), 10);
+        if (isNaN(nominal) || nominal <= 0) { alert("Nominal tidak valid."); return; }
+
+        try {
+            const existingLunas = Array.isArray(d.bulan_lunas) ? d.bulan_lunas : [];
+            const mergedLunas = Array.from(new Set([...existingLunas, bulanKey])).sort();
+            await updateDoc(doc(db, "donatur", d.firebaseId), { bulan_lunas: mergedLunas });
+            await sinkronkanDonaturPublik({ ...d, bulan_lunas: mergedLunas });
+
+            const today = new Date().toISOString().split('T')[0];
+            await addDoc(collection(db, "transaksi"), {
+                id: 'TX' + Date.now(),
+                tanggal: today,
+                jenis: 'Masuk',
+                rekening: d.rekening || 'Umum',
+                nominal: nominal,
+                uraian: `Donasi Tetap Tunai ${d.kode} - ${d.nama} (${bulanNama})`
+            });
+
+            await catatAudit('DONASI_TUNAI', nominal, d.kode);
+            if (confirm(`Donasi tunai Rp ${formatRp(nominal)} tercatat di Kas ${d.rekening || 'Umum'}!\n\nKirim bukti terima kasih ke WhatsApp ${d.nama}?`)) {
+                donaturWATerpilih = d;
+                donaturWABulanCustom = bulanNama;
+                donaturWANominalCustom = nominal;
+                kirimWADonatur('thanks');
+            }
+        } catch (err) {
+            alert("Gagal mencatat donasi tunai: " + err.message);
+        }
+    }
+
+    window.renderDonaturView = function() {
+        const container = document.getElementById('list-donatur-container');
+        if (!container) return;
+
+        const bln = parseInt(document.getElementById('filter-donatur-bulan').value, 10) || (new Date().getMonth() + 1);
+        const thn = parseInt(document.getElementById('filter-donatur-tahun').value, 10) || new Date().getFullYear();
+        const statusFilter = document.getElementById('filter-donatur-status').value;
+        const keyword = (document.getElementById('filter-donatur-search').value || '').toLowerCase();
+
+        const targetKey = `${thn}-${String(bln).padStart(2, '0')}`;
+        const todayDate = new Date().getDate();
+        const currentMonth = new Date().getMonth() + 1;
+        const currentYear = new Date().getFullYear();
+
+        let totalCount = window.dbDonatur.length;
+        let lunasCount = 0;
+        let belumCount = 0;
+
+        window.dbDonatur.forEach(d => {
+            const listLunas = Array.isArray(d.bulan_lunas) ? d.bulan_lunas : [];
+            if (listLunas.includes(targetKey)) lunasCount++;
+            else belumCount++;
+        });
+
+        document.getElementById('stat-donatur-total').innerText = totalCount;
+        document.getElementById('stat-donatur-lunas').innerText = lunasCount;
+        document.getElementById('stat-donatur-belum').innerText = belumCount;
+
+        const filtered = window.dbDonatur.filter(d => {
+            const listLunas = Array.isArray(d.bulan_lunas) ? d.bulan_lunas : [];
+            const isPaid = listLunas.includes(targetKey);
+            if (statusFilter === 'LUNAS' && !isPaid) return false;
+            if (statusFilter === 'BELUM' && isPaid) return false;
+            if (keyword && !(`${d.kode} ${d.nama}`.toLowerCase().includes(keyword))) return false;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--slate-muted); font-size:13px;">Tidak ada data donatur yang sesuai filter.</div>`;
+            return;
+        }
+
+        const shortMonths = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        container.innerHTML = '';
+
+        filtered.forEach(d => {
+            const listLunas = Array.isArray(d.bulan_lunas) ? d.bulan_lunas : [];
+            const isPaid = listLunas.includes(targetKey);
+            const tglIngat = parseInt(d.tgl_ingat, 10) || 1;
+            const isDueTodayOrPast = !isPaid && (thn < currentYear || (thn === currentYear && bln < currentMonth) || (thn === currentYear && bln === currentMonth && todayDate >= tglIngat));
+
+            let stripHTML = '<div class="mini-bulan-strip">';
+            for (let m = 1; m <= 12; m++) {
+                const k = `${thn}-${String(m).padStart(2, '0')}`;
+                const paidM = listLunas.includes(k);
+                const cls = paidM ? 'paid' : (m === bln ? 'current-due' : '');
+                stripHTML += `<div class="mini-bulan-cell ${cls}">${shortMonths[m - 1]}</div>`;
+            }
+            stripHTML += '</div>';
+
+            container.innerHTML += `
+                <div class="donatur-item-card ${isPaid ? 'sudah-lunas' : 'jatuh-tempo'}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                        <div>
+                            <div style="font-size:15px; font-weight:800; color:var(--slate-dark);">
+                                ${escapeHTML(d.nama)} <span style="font-size:12px; color:var(--islamic-green-mint);">(${escapeHTML(d.kode)})</span>
+                            </div>
+                            <div style="font-size:12px; color:var(--slate-muted); margin-top:4px; font-weight:600;">
+                                <i class="fab fa-whatsapp" style="color:#25d366;"></i> ${escapeHTML(d.wa)} • Pengingat Tgl <b>${tglIngat}</b>
+                            </div>
+                        </div>
+                        <span class="badge-pill ${isPaid ? 'badge-lunas' : 'badge-belum'}">
+                            ${isPaid ? '✅ LUNAS' : (isDueTodayOrPast ? '🔔 WAKTUNYA DONASI' : '⏳ BELUM')}
+                        </span>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding:10px 12px; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0;">
+                        <div>
+                            <span style="font-size:10px; font-weight:700; color:var(--slate-muted); display:block;">KOMITMEN BULANAN</span>
+                            <b style="font-size:15px; color:var(--islamic-green-deep);">Rp ${formatRp(d.nominal_komitmen || 0)}</b>
+                        </div>
+                        <span class="badge-pill badge-rek">Kas ${escapeHTML(d.rekening || 'Umum')}</span>
+                    </div>
+
+                    ${stripHTML}
+
+                    <div class="donatur-actions-row">
+                        <button type="button" class="btn-wa-donatur" onclick="bukaModalWADonatur('${d.firebaseId}')">
+                            <i class="fab fa-whatsapp"></i> Kirim WA
+                        </button>
+                        ${!isPaid ? `
+                        <button type="button" class="btn-tunai-donatur" onclick="tandaiLunasTunaiDonatur('${d.firebaseId}')">
+                            <i class="fa fa-money-bill-wave"></i> Lunas Tunai
+                        </button>` : ''}
+                        <button type="button" class="btn-sm bg-blue" style="flex:0.6;" onclick="editDonaturInit('${d.firebaseId}')" title="Edit">
+                            <i class="fa fa-edit"></i>
+                        </button>
+                        <button type="button" class="btn-sm bg-red" style="flex:0.6;" onclick="hapusDonatur('${d.firebaseId}')" title="Hapus">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    window.salinLinkPortalUmum = function() {
+        const url = new URL('bayar.html', window.location.href).toString();
+        navigator.clipboard.writeText(url).then(() => {
+            alert("Tautan portal pembayaran QRIS donatur berhasil disalin:\n" + url);
+        });
+    }
+
+    window.bukaModalWADonatur = function(firebaseId) {
+        const d = window.dbDonatur.find(item => item.firebaseId === firebaseId);
+        if (!d) return;
+        donaturWATerpilih = d;
+        donaturWABulanCustom = null;
+        donaturWANominalCustom = null;
+        document.getElementById('modal-wa-donatur-info').innerText = `${d.nama} (${d.kode}) • ${d.wa}`;
+        document.getElementById('modal-wa-donatur').style.display = 'flex';
+    }
+
+    window.tutupModalWADonatur = function() {
+        document.getElementById('modal-wa-donatur').style.display = 'none';
+    }
+
+    window.kirimWADonatur = function(tipePesan) {
+        if (!donaturWATerpilih) return;
+        const d = donaturWATerpilih;
+        const waClean = normalizeWA(d.wa);
+        if (!waClean) { alert("Nomor WhatsApp donatur belum valid."); return; }
+
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        const timestampStr = `${dd}-${mm}-${yyyy} : ${hh}.${min}`;
+
+        const linkBayar = new URL('bayar.html', window.location.href);
+        linkBayar.searchParams.set('donatur', d.kode);
+
+        const blnFilter = parseInt(document.getElementById('filter-donatur-bulan').value, 10) || (now.getMonth() + 1);
+        const thnFilter = parseInt(document.getElementById('filter-donatur-tahun').value, 10) || yyyy;
+        const periodeLabel = donaturWABulanCustom || `${NAMA_BULAN_ID[blnFilter - 1]} ${thnFilter}`;
+        const nominalTampil = donaturWANominalCustom || d.nominal_komitmen || 100000;
+
+        let pesan = '';
+
+        if (tipePesan === 'reminder') {
+            pesan =
+                `(Auto Reminder System)\n` +
+                `${timestampStr}\n\n` +
+                `Assalamu’alaikum Warahmatullahi Wabarakatuh, *${d.nama}* — Sahabat & Muhsinin Masjid Jami' Al-Ikhlash 🌿\n\n` +
+                `Alhamdulillah, kita kembali disapa awal bulan baru. Saatnya memperbarui niat dan melanjutkan istiqamah dalam menabung amal jariyah rutin kita.\n\n` +
+                `Terima kasih yang mendalam kami sampaikan kepada seluruh Donatur Tetap atas kepedulian yang terus berjalan. Semoga ikhtiar kecil yang kita lakukan secara konsisten ini dicintai oleh Allah SWT.\n\n` +
+                `"Amalan yang paling dicintai Allah adalah amalan yang dilakukan secara rutin walaupun sedikit." (HR. Bukhari & Muslim)\n\n` +
+                `📌 *Penyaluran Infak Rutin Bulanan:*\n` +
+                `• ID Donatur: *${d.kode}* (Komitmen: *Rp ${formatRp(d.nominal_komitmen || 0)} / bulan*)\n` +
+                `• Silakan pindai *QRIS Masjid Jami' Al-Ikhlash* & konfirmasi otomatis melalui tautan berikut:\n` +
+                `👉 ${linkBayar.toString()}\n\n` +
+                `Konfirmasi Admin: ${NO_WA_ADMIN_DKM}\n\n` +
+                `Semoga Allah SWT menerima amal ibadah kita dan melipatgandakan keberkahan di setiap rezeki yang kita sisihkan. Aamiin Ya Rabbal 'Alamin.`;
+        } else if (tipePesan === 'welcome') {
+            pesan =
+                `Assalamu’alaikum Warahmatullahi Wabarakatuh, *${d.nama}* 🌿\n\n` +
+                `Jazakumullah khairan katsiran telah bergabung sebagai *Donatur Tetap Bulanan* DKM Masjid Jami' Al-Ikhlash.\n\n` +
+                `📋 *Data Kepesertaan Donatur:*\n` +
+                `• ID Donatur: *${d.kode}*\n` +
+                `• Komitmen Bulanan: *Rp ${formatRp(d.nominal_komitmen || 0)}*\n` +
+                `• Pos Penyaluran: *Kas ${d.rekening || 'Umum'}*\n` +
+                `• Jadwal Pengingat: *Tanggal ${d.tgl_ingat || 1} setiap bulan*\n\n` +
+                `Untuk menyalurkan infak rutin praktis via *QRIS Masjid* & konfirmasi otomatis, Bapak/Ibu dapat menyimpan tautan khusus berikut:\n` +
+                `👉 ${linkBayar.toString()}\n\n` +
+                `Konfirmasi Admin: ${NO_WA_ADMIN_DKM}\n` +
+                `Semoga menjadi amal jariyah yang terus mengalir pahalanya. Aamiin.`;
+        } else if (tipePesan === 'thanks') {
+            const tglIndo = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            pesan =
+                `Assalamu’alaikum Warahmatullahi Wabarakatuh, *${d.nama}* 🌿\n\n` +
+                `Alhamdulillah, penyaluran infak rutin Donatur Tetap Masjid Jami' Al-Ikhlash telah kami terima dan tercatat di pembukuan kas masjid:\n\n` +
+                `📋 *Tanda Terima Donasi:*\n` +
+                `• ID Donatur: *${d.kode}*\n` +
+                `• Periode: *${periodeLabel}*\n` +
+                `• Nominal Diterima: *Rp ${formatRp(nominalTampil)}*\n` +
+                `• Pos Rekening: *Kas ${d.rekening || 'Umum'}*\n` +
+                `• Tanggal Diterima: *${tglIndo}*\n\n` +
+                `Jazakumullah khairan katsiran. Semoga Allah SWT melipatgandakan rezeki dan keberkahan untuk Bapak/Ibu beserta keluarga. Aamiin Ya Rabbal 'Alamin.\n\n` +
+                `_-- DKM Masjid Jami' Al-Ikhlash (${NO_WA_ADMIN_DKM}) --_`;
+        }
+
+        const urlWA = `https://wa.me/${waClean}?text=${encodeURIComponent(pesan)}`;
+        window.open(urlWA, '_blank');
+        tutupModalWADonatur();
+    }
+
+    // =====================================================================
+    // FITUR KAS MASJID EKSISTING (TIDAK DIUBAH FUNGSINYA)
+    // =====================================================================
     window.healthCheck = function() {
         let issues = []; let saldo = { Umum: 0, Soskem: 0, Renovasi: 0 };
         [...window.dbKas].forEach(tx => {
@@ -708,8 +1641,6 @@
         document.getElementById('btn-simpan').innerHTML = '<i class="fa fa-save"></i> Perbarui di Cloud';
         document.getElementById('btn-simpan').style.background = '#0ea5e9'; document.getElementById('btn-batal-edit').style.display = 'flex';
         switchView('input');
-        document.querySelectorAll('.btn-nav').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.btn-nav')[1].classList.add('active');
     }
 
     window.batalEditMode = function() {
@@ -756,14 +1687,12 @@
         }
     }
 
-    // FITUR CETAK KWITANSI INDIVIDUAL (1 Transaksi)
     window.cetakKwitansi = function(firebaseId) {
         let tx = [...window.dbKas].find(t => t.firebaseId === firebaseId);
         if(!tx) return;
         renderPrintKwitansi([tx]);
     }
 
-    // FITUR CETAK MULTI-KWITANSI (Hingga 3 Transaksi Berbeda dalam 1 Halaman A4, ttd Bendahara & Sekretaris saja)
     window.cetakMultiKwitansi = function() {
         let checkboxes = document.querySelectorAll('.print-kwitansi-cb:checked');
         if(checkboxes.length === 0) {
@@ -824,7 +1753,7 @@
                     </div>
                     <div class="row"><span>ID: <b>${tx.id || '-'}</b></span> <span>Tanggal: <b>${tx.tanggal}</b></span></div>
                     <div class="row"><span>Jenis: <b>${tx.jenis}</b> | Rekening: <b>Kas ${tx.rekening}</b></span></div>
-                    <div class="row"><span>Keterangan: <b>${tx.uraian}</b></span></div>
+                    <div class="row"><span>Keterangan: <b>${escapeHTML(tx.uraian)}</b></span></div>
                     
                     <div class="amount-box">
                         <span>Nominal Rupiah</span>
@@ -840,7 +1769,7 @@
                         <div class="sign-box">
                             <p>Bandung, ${new Date().toLocaleDateString('id-ID')}</p>
                             <p>Sekretaris</p>
-                            <div class="sign-line">${window.operatorName}</div>
+                            <div class="sign-line">${escapeHTML(window.operatorName)}</div>
                         </div>
                     </div>
                 </div>
@@ -889,7 +1818,7 @@
         let sorted = [...window.dbKas].sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal)).slice(0, 10);
         let tbody = document.getElementById('tbody-latest'); tbody.innerHTML = '';
         sorted.forEach(tx => {
-            tbody.innerHTML += `<tr><td>${tx.tanggal}</td><td class="print-only">${tx.rekening}</td><td>${tx.uraian}</td>
+            tbody.innerHTML += `<tr><td>${tx.tanggal}</td><td class="print-only">${tx.rekening}</td><td>${escapeHTML(tx.uraian)}</td>
             <td class="print-only">${tx.jenis}</td>
             <td><span style="color: ${tx.jenis==='Masuk'?'#10b981':'#ef4444'};">Rp ${formatRp(tx.nominal)}</span></td></tr>`;
         });
@@ -1037,7 +1966,7 @@
                     <div class="sign">
                         <p>Dicetak: ${new Date().toLocaleDateString('id-ID')}</p>
                         <p>Sekretaris</p>
-                        <div class="line">${window.operatorName}</div>
+                        <div class="line">${escapeHTML(window.operatorName)}</div>
                     </div>
                 </div>
                 <script>
@@ -1085,7 +2014,7 @@
 
                     tbody.innerHTML += `<tr>
                         <td class="no-print" style="width: 30px; text-align: center;"><input type="checkbox" class="print-kwitansi-cb" data-id="${tx.firebaseId}" style="width: 18px; height: 18px; cursor: pointer;"></td>
-                        <td>${tx.tanggal}</td><td>${tx.uraian}</td><td class="col-rekening">${tx.rekening}</td>
+                        <td>${tx.tanggal}</td><td>${escapeHTML(tx.uraian)}</td><td class="col-rekening">${tx.rekening}</td>
                         <td class="txt-in">${nIn > 0 ? 'Rp ' + formatRp(nIn) : '-'}</td><td class="txt-out">${nOut > 0 ? 'Rp ' + formatRp(nOut) : '-'}</td>
                         <td style="font-weight:bold;">Rp ${formatRp(saldoBerjalan)}</td>
                         <td class="no-print action-btns">
@@ -1129,7 +2058,7 @@
 
                     tbody.innerHTML += `<tr>
                         <td class="no-print" style="width: 30px; text-align: center;"><input type="checkbox" class="print-kwitansi-cb" data-id="${tx.firebaseId}" style="width: 18px; height: 18px; cursor: pointer;"></td>
-                        <td>${tx.tanggal}</td><td>${tx.uraian}</td><td class="col-rekening">${tx.rekening}</td>
+                        <td>${tx.tanggal}</td><td>${escapeHTML(tx.uraian)}</td><td class="col-rekening">${tx.rekening}</td>
                         <td class="txt-in">${nIn > 0 ? 'Rp ' + formatRp(nIn) : '-'}</td><td class="txt-out">${nOut > 0 ? 'Rp ' + formatRp(nOut) : '-'}</td>
                         <td style="font-weight:bold;">Rp ${formatRp(saldoBerjalan)}</td>
                         <td class="no-print action-btns">
@@ -1154,7 +2083,7 @@
 
                 tbody.innerHTML += `<tr>
                     <td class="no-print" style="width: 30px; text-align: center;"><input type="checkbox" class="print-kwitansi-cb" data-id="${tx.firebaseId}" style="width: 18px; height: 18px; cursor: pointer;"></td>
-                    <td>${tx.tanggal}</td><td>${tx.uraian}</td><td class="col-rekening">${tx.rekening}</td>
+                    <td>${tx.tanggal}</td><td>${escapeHTML(tx.uraian)}</td><td class="col-rekening">${tx.rekening}</td>
                     <td class="txt-in">${nIn > 0 ? 'Rp ' + formatRp(nIn) : '-'}</td><td class="txt-out">${nOut > 0 ? 'Rp ' + formatRp(nOut) : '-'}</td>
                     <td style="font-weight:bold;">Rp ${formatRp(saldoBerjalan)}</td>
                     <td class="no-print action-btns">
@@ -1232,7 +2161,7 @@
     function renderAudit() {
         let tbody = document.getElementById('tbody-audit'); tbody.innerHTML = '';
         [...window.dbAudit].reverse().forEach(log => {
-            tbody.innerHTML += `<tr><td>${log.waktu}</td><td><b>${log.operator}</b></td><td>${log.id || '-'}</td><td>${log.aksi}</td><td>Rp ${formatRp(log.nominal)}</td></tr>`;
+            tbody.innerHTML += `<tr><td>${log.waktu}</td><td><b>${escapeHTML(log.operator)}</b></td><td>${log.id || '-'}</td><td>${log.aksi}</td><td>Rp ${formatRp(log.nominal)}</td></tr>`;
         });
     }
 
@@ -1249,7 +2178,7 @@
     }
 
     window.backupJSON = function() {
-        const blob = new Blob([JSON.stringify({ core: window.dbKas, audit: window.dbAudit }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ core: window.dbKas, audit: window.dbAudit, donatur: window.dbDonatur }, null, 2)], { type: "application/json" });
         const link = document.createElement('a'); link.href = URL.createObjectURL(blob);
         link.download = `Backup_Kasmasjid_${new Date().toISOString().split('T')[0]}.json`; link.click();
     }
@@ -1271,11 +2200,6 @@
                     throw new Error("Struktur file JSON tidak dikenali.");
                 }
 
-                if (arrayData.length === 0) {
-                    alert("File JSON kosong, tidak ada data untuk dipulihkan.");
-                    return;
-                }
-
                 let count = 0;
                 for(let tx of arrayData) {
                     let cleanTx = {
@@ -1290,7 +2214,27 @@
                     count++;
                 }
 
-                alert(`Berhasil memulihkan dan mengunggah ${count} data transaksi ke Cloud Firebase!`); 
+                let donaturCount = 0;
+                if (rawData.donatur && Array.isArray(rawData.donatur)) {
+                    for (let d of rawData.donatur) {
+                        if (!d.kode || window.dbDonatur.some(x => x.kode === d.kode)) continue;
+                        const cleanDonatur = {
+                            kode: d.kode,
+                            nama: d.nama || 'Donatur',
+                            wa: d.wa || '',
+                            rekening: d.rekening || 'Umum',
+                            nominal_komitmen: parseInt(d.nominal_komitmen, 10) || 100000,
+                            tgl_ingat: parseInt(d.tgl_ingat, 10) || 1,
+                            bulan_lunas: Array.isArray(d.bulan_lunas) ? d.bulan_lunas : [],
+                            created_at: d.created_at || new Date().toISOString()
+                        };
+                        await addDoc(collection(db, "donatur"), cleanDonatur);
+                        await sinkronkanDonaturPublik(cleanDonatur);
+                        donaturCount++;
+                    }
+                }
+
+                alert(`Berhasil memulihkan ${count} transaksi dan ${donaturCount} data donatur ke Cloud Firebase!`); 
                 window.location.reload(); 
             } catch(err) { 
                 alert("Gagal memproses file JSON: " + err.message); 
