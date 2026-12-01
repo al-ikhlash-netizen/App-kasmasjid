@@ -1543,7 +1543,7 @@
         document.getElementById('modal-wa-donatur').style.display = 'none';
     }
 
-    window.kirimWADonatur = function(tipePesan) {
+        window.kirimWADonatur = function(tipePesan) {
         if (!donaturWATerpilih) return;
         const d = donaturWATerpilih;
         const waClean = normalizeWA(d.wa);
@@ -1577,8 +1577,9 @@
                 `"Amalan yang paling dicintai Allah adalah amalan yang dilakukan secara rutin walaupun sedikit." (HR. Bukhari & Muslim)\n\n` +
                 `📌 *Penyaluran Infak Rutin Bulanan:*\n` +
                 `• ID Donatur: *${d.kode}* (Komitmen: *Rp ${formatRp(d.nominal_komitmen || 0)} / bulan*)\n` +
-                `• Silakan pindai *QRIS Masjid Jami' Al-Ikhlash* & konfirmasi otomatis melalui tautan berikut:\n` +
+                `• Agar pencatatan berjalan *otomatis* dan hasil donasi *tertata rapi dalam pembukuan digital* DKM, mohon penyaluran donasi dilakukan melalui *scan QRIS* yang terlampir pada link bayar berikut:\n` +
                 `👉 ${linkBayar.toString()}\n\n` +
+                `📝 _Note: QRIS terlampir resmi milik Masjid Jami' Al-Ikhlash._\n` +
                 `Konfirmasi Admin: ${NO_WA_ADMIN_DKM}\n\n` +
                 `Semoga Allah SWT menerima amal ibadah kita dan melipatgandakan keberkahan di setiap rezeki yang kita sisihkan. Aamiin Ya Rabbal 'Alamin.`;
         } else if (tipePesan === 'welcome') {
@@ -1590,15 +1591,16 @@
                 `• Komitmen Bulanan: *Rp ${formatRp(d.nominal_komitmen || 0)}*\n` +
                 `• Pos Penyaluran: *Kas ${d.rekening || 'Umum'}*\n` +
                 `• Jadwal Pengingat: *Tanggal ${d.tgl_ingat || 1} setiap bulan*\n\n` +
-                `Untuk menyalurkan infak rutin praktis via *QRIS Masjid* & konfirmasi otomatis, Bapak/Ibu dapat menyimpan tautan khusus berikut:\n` +
+                `Agar pencatatan berjalan *otomatis* dan *tertata rapi dalam pembukuan digital* DKM, penyaluran infak rutin dapat dilakukan melalui *scan QRIS* pada tautan khusus berikut:\n` +
                 `👉 ${linkBayar.toString()}\n\n` +
+                `📝 _Note: QRIS terlampir resmi milik Masjid Jami' Al-Ikhlash._\n` +
                 `Konfirmasi Admin: ${NO_WA_ADMIN_DKM}\n` +
                 `Semoga menjadi amal jariyah yang terus mengalir pahalanya. Aamiin.`;
         } else if (tipePesan === 'thanks') {
             const tglIndo = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
             pesan =
                 `Assalamu’alaikum Warahmatullahi Wabarakatuh, *${d.nama}* 🌿\n\n` +
-                `Alhamdulillah, penyaluran infak rutin Donatur Tetap Masjid Jami' Al-Ikhlash telah kami terima dan tercatat di pembukuan kas masjid:\n\n` +
+                `Alhamdulillah, penyaluran infak rutin Donatur Tetap Masjid Jami' Al-Ikhlash telah kami terima dan tercatat otomatis di pembukuan digital kas masjid:\n\n` +
                 `📋 *Tanda Terima Donasi:*\n` +
                 `• ID Donatur: *${d.kode}*\n` +
                 `• Periode: *${periodeLabel}*\n` +
@@ -1613,6 +1615,7 @@
         window.open(urlWA, '_blank');
         tutupModalWADonatur();
     }
+
 
     // =====================================================================
     // FITUR KAS MASJID EKSISTING (TIDAK DIUBAH FUNGSINYA)
