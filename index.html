@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kasmasjid V4.9 Cloud Firebase - Pro Edition</title>
+    <title>Kasmasjid V5.0 Cloud Firebase - Pro Edition</title>
     <!-- PWA settings -->
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Kasmasjid">
     <link rel="apple-touch-icon" href="logo_icon.png?v=2026">
+    <link rel="icon" href="logo_icon.png?v=2026" type="image/png">
     <meta name="theme-color" content="#f3f4f6">
     
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -87,6 +88,7 @@
         .nav-bar-tools::-webkit-scrollbar { display: none; }
         .btn-nav { background: white; color: var(--slate-muted); border: 1px solid #e2e8f0; padding: 12px 18px; font-size: 13px; font-weight: 700; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.01); }
         .btn-nav:hover { border-color: var(--islamic-green-mint); color: var(--islamic-green-deep); }
+        .nav-bar-tools .btn-nav.active { background: #ecfdf5; border-color: var(--islamic-green-mint); color: var(--islamic-green-deep); }
         
         /* --- NAVIGASI UTAMA (BOTTOM NAV MOBILE) --- */
         .mobile-bottom-nav {
@@ -109,7 +111,7 @@
             display: none;
         }
 
-        .operator-input { padding: 12px 15px; border-radius: 14px; border: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; outline: none; background: white; min-width: 150px; }
+        .operator-input { padding: 12px 15px; border-radius: 14px; border: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; outline: none; background: white; min-width: 170px; }
 
         .view-section { display: none; }
         .view-section.active { display: block; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -155,6 +157,31 @@
         .form-group label { font-size: 12px; font-weight: 700; color: var(--slate-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .form-group input, .form-group select { padding: 16px; border-radius: 14px; border: 1px solid #cbd5e1; outline: none; font-weight: 700; font-size: 15px; background: #f8fafc; transition: 0.2s; }
         .form-group input:focus, .form-group select:focus { background: white; border-color: var(--islamic-green-mint); box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1); }
+
+        /* --- PRATINJAU NOMINAL RUPIAH --- */
+        .nominal-preview {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: var(--islamic-green-deep);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .nominal-preview.empty {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            color: var(--slate-muted);
+            font-weight: 600;
+        }
+        .nominal-preview-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--islamic-green-mint);
+        }
 
         /* --- DONATUR TETAP & ANTREAN QRIS STYLES --- */
         .preset-nominal-grid {
@@ -215,12 +242,8 @@
             margin-bottom: 14px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.02);
         }
-        .donatur-item-card.jatuh-tempo {
-            border-left: 5px solid #f59e0b;
-        }
-        .donatur-item-card.sudah-lunas {
-            border-left: 5px solid #10b981;
-        }
+        .donatur-item-card.jatuh-tempo { border-left: 5px solid #f59e0b; }
+        .donatur-item-card.sudah-lunas { border-left: 5px solid #10b981; }
         .badge-pill {
             display: inline-flex;
             align-items: center;
@@ -298,7 +321,7 @@
             gap: 5px;
         }
 
-        /* MODAL WHATSAPP & TUNAI */
+        /* MODAL WHATSAPP */
         .custom-modal-overlay {
             display: none;
             position: fixed;
@@ -353,9 +376,9 @@
             #tbody-latest td:nth-child(5), #tbody-audit td:nth-child(5) { width: auto !important; position: absolute; right: 18px; top: 18px; font-size: 15px; font-weight: 800; order: 99; }
 
             #tbody-bukukas tr { align-items: flex-start; }
-            #tbody-bukukas td:nth-child(2) { width: 40px !important; order: 0; }
+            #tbody-bukukas td:nth-child(1) { width: 40px !important; order: 0; }
             #tbody-bukukas td:nth-child(3) { font-size: 15px; font-weight: 800; order: 1; margin-bottom: 10px; color: var(--slate-dark); width: calc(100% - 40px) !important; } 
-            #tbody-bukukas td:nth-child(1) { font-size: 12px; color: var(--slate-muted); order: 2; margin-bottom: 15px; border-bottom: 1px dashed #e2e8f0 !important; padding-bottom: 12px !important; font-weight: 600; } 
+            #tbody-bukukas td:nth-child(2) { font-size: 12px; color: var(--slate-muted); order: 2; margin-bottom: 15px; border-bottom: 1px dashed #e2e8f0 !important; padding-bottom: 12px !important; font-weight: 600; } 
             #tbody-bukukas td.col-rekening { display: none !important; }
             #tbody-bukukas td:nth-child(5) { width: 50% !important; order: 3; font-size: 14px; font-weight: 800; color: #10b981; } 
             #tbody-bukukas td:nth-child(6) { width: 50% !important; order: 4; font-size: 14px; font-weight: 800; color: #ef4444; text-align: right; } 
@@ -374,8 +397,17 @@
            PENGATURAN KHUSUS CETAK PDF / KERTAS A4
            ========================================= */
         @media print {
-            @page { size: A4 portrait; margin: 12mm; }
-            body { background: white !important; padding: 0 !important; color: black !important; background-image: none !important; }
+            @page { size: A4 portrait; margin: 10mm 12mm; }
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                color: #0f172a !important;
+                background-image: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            #app-container { max-width: 100% !important; width: 100% !important; margin: 0 !important; }
             
             .no-print { display: none !important; }
             .print-only { display: block !important; }
@@ -383,33 +415,224 @@
             th.print-only, td.print-only { display: table-cell !important; }
             thead.print-only { display: table-header-group !important; }
 
-            table { display: table !important; width: 100% !important; border-collapse: collapse !important; border: 1px solid black !important; margin-bottom: 15px !important; }
+            /* KOP SURAT RESMI DKM */
+            .print-kop-surat {
+                display: flex !important;
+                align-items: center !important;
+                gap: 14px !important;
+                border-bottom: 3px double #064e3b !important;
+                padding-bottom: 8px !important;
+                margin-bottom: 10px !important;
+                text-align: left !important;
+            }
+            .print-kop-logo {
+                width: 58px !important;
+                height: 58px !important;
+                border-radius: 50% !important;
+                object-fit: cover !important;
+                border: 1.5px solid #064e3b !important;
+                flex-shrink: 0 !important;
+            }
+            .print-kop-info {
+                flex: 1 !important;
+                text-align: center !important;
+            }
+            .print-kop-info .kop-org {
+                font-size: 9.5pt !important;
+                font-weight: 700 !important;
+                letter-spacing: 1px !important;
+                color: #064e3b !important;
+                text-transform: uppercase !important;
+            }
+            .print-kop-info h1 {
+                font-family: 'Cinzel', serif !important;
+                font-size: 16pt !important;
+                font-weight: 800 !important;
+                color: #064e3b !important;
+                margin: 1px 0 2px 0 !important;
+                letter-spacing: 0.5px !important;
+            }
+            .print-kop-info .kop-addr {
+                font-size: 8.5pt !important;
+                color: #334155 !important;
+                line-height: 1.3 !important;
+            }
+            .print-kop-info .kop-id {
+                font-size: 8pt !important;
+                font-weight: 700 !important;
+                color: #0f766e !important;
+                margin-top: 1px !important;
+            }
+
+            .print-doc-meta {
+                text-align: center !important;
+                margin-bottom: 10px !important;
+            }
+            .print-doc-meta h2 {
+                font-size: 11.5pt !important;
+                font-weight: 800 !important;
+                text-transform: uppercase !important;
+                color: #0f172a !important;
+                margin-bottom: 2px !important;
+            }
+            .print-doc-meta p {
+                font-size: 9pt !important;
+                color: #475569 !important;
+                font-weight: 600 !important;
+            }
+
+            /* RINGKASAN SALDO AWAL & AKHIR */
+            .print-saldo-container {
+                display: flex !important;
+                justify-content: space-between !important;
+                gap: 12px !important;
+                margin-bottom: 10px !important;
+            }
+            .print-saldo-box {
+                flex: 1 !important;
+                border: 1px solid #334155 !important;
+                border-radius: 6px !important;
+                padding: 6px 10px !important;
+                text-align: center !important;
+                background: #f8fafc !important;
+            }
+            .print-saldo-box span:first-child {
+                font-size: 8pt !important;
+                font-weight: 700 !important;
+                text-transform: uppercase !important;
+                color: #475569 !important;
+                display: block !important;
+                margin-bottom: 1px !important;
+            }
+            .print-saldo-box span:last-child {
+                font-size: 11pt !important;
+                font-weight: 800 !important;
+                color: #0f172a !important;
+                display: block !important;
+            }
+
+            /* TABEL A4 PROPORSIONAL & ANTI-PECAH BARIS */
+            table {
+                display: table !important;
+                width: 100% !important;
+                table-layout: fixed !important;
+                border-collapse: collapse !important;
+                border: 1px solid #1e293b !important;
+                margin-bottom: 12px !important;
+            }
             thead { display: table-header-group !important; }
             tbody { display: table-row-group !important; }
-            tr { display: table-row !important; page-break-inside: avoid !important; }
-            th, td { display: table-cell !important; border: 1px solid black !important; padding: 6px 8px !important; font-size: 11px !important; text-align: left !important; width: auto !important; }
-            th { background-color: #e2e8f0 !important; -webkit-print-color-adjust: exact; color: black !important; font-weight: bold !important; text-transform: uppercase; }
+            tr {
+                display: table-row !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            tbody tr:nth-child(even) {
+                background-color: #f8fafc !important;
+            }
+            th, td {
+                display: table-cell !important;
+                border: 1px solid #334155 !important;
+                padding: 4px 6px !important;
+                font-size: 8.5pt !important;
+                line-height: 1.3 !important;
+                vertical-align: middle !important;
+                color: #0f172a !important;
+            }
+            th {
+                background-color: #064e3b !important;
+                color: #ffffff !important;
+                font-weight: 700 !important;
+                text-transform: uppercase !important;
+                font-size: 8pt !important;
+                letter-spacing: 0.3px !important;
+                text-align: center !important;
+            }
 
-            .workspace-banking-card, .summary-box, .spt-box, .dashboard-activity-balances, .chart-section-box { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
-            
-            .print-header { text-align: center; border-bottom: 3px double black; margin-bottom: 15px; padding-bottom: 10px; }
-            .print-header h1 { font-family: 'Cinzel', serif; font-size: 20px; color: black; margin: 0 0 3px 0; }
-            .print-header h2 { font-size: 14px; font-weight: bold; margin: 0 0 3px 0; text-transform: uppercase; }
-            .print-header p { font-size: 11px; margin: 0; }
+            /* Lebar & perataan kolom khusus tabel Buku Kas */
+            #table-bukukas th:nth-child(1),
+            #tbody-bukukas td:nth-child(2) {
+                width: 68px !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+            }
+            #table-bukukas th:nth-child(2),
+            #tbody-bukukas td:nth-child(3) {
+                width: auto !important;
+                text-align: left !important;
+                word-wrap: break-word !important;
+            }
+            #table-bukukas th:nth-child(3),
+            #tbody-bukukas td:nth-child(4) {
+                width: 56px !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+            }
+            #table-bukukas th:nth-child(4),
+            #tbody-bukukas td:nth-child(5),
+            #table-bukukas th:nth-child(5),
+            #tbody-bukukas td:nth-child(6),
+            #table-bukukas th:nth-child(6),
+            #tbody-bukukas td:nth-child(7) {
+                width: 86px !important;
+                white-space: nowrap !important;
+                text-align: right !important;
+                font-variant-numeric: tabular-nums !important;
+            }
 
-            .print-saldo-container { display: flex !important; justify-content: space-between !important; margin-bottom: 15px !important; border: 1px solid black !important; padding: 8px !important; }
-            .print-saldo-box { text-align: center !important; width: 48%; }
-            .print-saldo-box span:first-child { font-size: 10px !important; font-weight: bold !important; text-transform: uppercase !important; display: block !important; }
-            .print-saldo-box span:last-child { font-size: 13px !important; font-weight: bold !important; display: block !important; }
+            .txt-in { color: #047857 !important; font-weight: 700 !important; }
+            .txt-out { color: #b91c1c !important; font-weight: 700 !important; }
 
-            .spt-box { border: 1px solid black !important; border-radius: 0 !important; margin-bottom: 12px !important; break-inside: avoid; }
-            .spt-box h4 { border-bottom: 1px solid black !important; color: black !important; font-size: 13px !important; margin-bottom: 8px !important; padding-bottom: 4px !important; }
-            .spt-row.total { color: black !important; border-top: 1px solid black !important; font-size: 13px !important; }
+            .workspace-banking-card, .summary-box, .spt-box, .dashboard-activity-balances {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: transparent !important;
+            }
 
-            .print-footer { margin-top: 25px; display: flex !important; justify-content: space-between !important; page-break-inside: avoid; }
-            .print-footer-box { text-align: center; width: 170px; }
-            .print-footer-box p { font-size: 11px; margin: 2px 0; color: black; }
-            .signature-line { margin-top: 45px; font-weight: bold; text-decoration: underline; color: black; font-size: 11px; }
+            .spt-box {
+                border: 1px solid #334155 !important;
+                border-radius: 6px !important;
+                padding: 10px 14px !important;
+                margin-bottom: 10px !important;
+                break-inside: avoid !important;
+            }
+            .spt-box h4 {
+                border-bottom: 1px solid #94a3b8 !important;
+                color: #064e3b !important;
+                font-size: 10pt !important;
+                margin-bottom: 6px !important;
+                padding-bottom: 3px !important;
+            }
+            .spt-row { font-size: 9pt !important; margin-bottom: 4px !important; color: #1e293b !important; }
+            .spt-row.total { color: #064e3b !important; border-top: 1px solid #334155 !important; font-size: 9.5pt !important; padding-top: 5px !important; }
+
+            /* BLOK PENGESAHAN TANDA TANGAN RESMI */
+            .print-footer {
+                margin-top: 18px !important;
+                display: flex !important;
+                justify-content: space-between !important;
+                gap: 12px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .print-footer-box {
+                text-align: center !important;
+                width: 31% !important;
+            }
+            .print-footer-box p {
+                font-size: 8.5pt !important;
+                margin: 1px 0 !important;
+                color: #0f172a !important;
+            }
+            .signature-line {
+                margin-top: 42px !important;
+                font-weight: 800 !important;
+                text-decoration: underline !important;
+                color: #0f172a !important;
+                font-size: 9pt !important;
+            }
         }
     </style>
 </head>
@@ -420,7 +643,7 @@
         <img src="logo_icon.png?v=2026" alt="Logo Masjid">
         <h2>Otorisasi Sistem Kas</h2>
         <p style="color: var(--slate-muted); margin-bottom: 30px; font-size: 14px; font-weight: 600;">Masukkan PIN Sekretaris</p>
-        <input type="password" id="login-pin" placeholder="••••••" onkeypress="if(event.key === 'Enter') cekLogin()">
+        <input type="password" id="login-pin" placeholder="••••••" inputmode="numeric" onkeypress="if(event.key === 'Enter') cekLogin()">
         <button onclick="cekLogin()"><i class="fa fa-lock-open"></i> Buka Brankas</button>
         <p id="login-error" style="color: #ef4444; font-size: 13px; font-weight: bold; margin-top: 15px; display: none;">
             <i class="fa fa-exclamation-circle"></i> PIN Salah! Akses Ditolak.
@@ -470,7 +693,7 @@
     <div class="nav-bar-tools no-print">
         <button class="btn-nav" data-view="audit" onclick="switchView('audit', this)"><i class="fa fa-history"></i> Log Audit</button>
         <button class="btn-nav" onclick="healthCheck()"><i class="fa fa-stethoscope"></i> Cek Sistem</button>
-        <input type="text" id="input-operator" class="operator-input" placeholder="Ubah Operator..." oninput="updateOperator()" value="Sekretaris">
+        <input type="text" id="input-operator" class="operator-input" placeholder="Nama Sekretaris..." oninput="updateOperator()" value="Ade Harya Rukmana">
         <button class="btn-nav" onclick="backupJSON()"><i class="fa fa-database"></i> Backup Data</button>
         <input type="file" id="file-restore" accept=".json" style="display:none;" onchange="restoreJSON(event)">
         <button class="btn-nav" onclick="document.getElementById('file-restore').click()"><i class="fa fa-upload"></i> Restore File</button>
@@ -541,7 +764,14 @@
                 <div class="form-group"><label>Tanggal Transaksi</label><input type="date" id="form-tanggal" required></div>
                 <div class="form-group"><label>Jenis Mutasi</label><select id="form-jenis"><option value="Masuk">Pemasukan (Masuk)</option><option value="Keluar">Pengeluaran (Keluar)</option></select></div>
                 <div class="form-group"><label>Pos Rekening Kas</label><select id="form-rekening"><option value="Umum">Kas Umum</option><option value="Soskem">Kas Sosial & Kematian</option><option value="Renovasi">Kas Renovasi Pembangunan</option></select></div>
-                <div class="form-group"><label>Nominal Rupiah</label><input type="number" id="form-nominal" placeholder="Contoh: 150000" min="1" required></div>
+                <div class="form-group">
+                    <label>Nominal Rupiah</label>
+                    <input type="number" id="form-nominal" inputmode="numeric" placeholder="Contoh: 150000" min="1" oninput="updatePratinjauNominal('form-nominal', 'preview-form-nominal')" required>
+                    <div id="preview-form-nominal" class="nominal-preview empty">
+                        <span>Terbaca: Rp 0</span>
+                        <span class="nominal-preview-sub"></span>
+                    </div>
+                </div>
                 <div class="form-group"><label>Uraian / Keterangan</label><input type="text" id="form-uraian" placeholder="Contoh: Kotak Amal Jumat..." required></div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
@@ -585,7 +815,7 @@
                 </div>
                 <div class="form-group">
                     <label>Nomor WhatsApp *</label>
-                    <input type="tel" id="form-donatur-wa" placeholder="Contoh: 08123456789">
+                    <input type="tel" id="form-donatur-wa" inputmode="tel" placeholder="Contoh: 08123456789">
                 </div>
                 <div class="form-group">
                     <label>Pos Rekening Penyaluran</label>
@@ -604,11 +834,15 @@
                         <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(500000, this)">Rp 500.000</button>
                         <button type="button" class="btn-preset-nom" onclick="pilihPresetNominalDonatur(0, this)">Ketik Manual</button>
                     </div>
-                    <input type="number" id="form-donatur-nominal" placeholder="Masukkan nominal komitmen (Rp)..." min="1000" value="100000">
+                    <input type="number" id="form-donatur-nominal" inputmode="numeric" placeholder="Masukkan nominal komitmen (Rp)..." min="1000" value="100000" oninput="updatePratinjauNominal('form-donatur-nominal', 'preview-donatur-nominal')">
+                    <div id="preview-donatur-nominal" class="nominal-preview">
+                        <span>Terbaca: Rp 100.000</span>
+                        <span class="nominal-preview-sub">100 Ribu</span>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Tanggal Pengingat Rutin Setiap Bulan (1 - 28)</label>
-                    <input type="number" id="form-donatur-tgl-ingat" min="1" max="28" value="1">
+                    <input type="number" id="form-donatur-tgl-ingat" inputmode="numeric" min="1" max="28" value="1">
                 </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -668,10 +902,21 @@
     <!-- VIEW BUKU KAS -->
     <div id="view-bukukas" class="view-section">
         
-        <div class="print-header print-only">
-            <h1>DKM JAMI AL-IKHLASH</h1>
-            <h2>LAPORAN REKAPITULASI BUKU KAS</h2>
-            <p>Periode: <span id="print-periode"></span> | Rekening: <span id="print-rekening"></span></p>
+        <!-- KOP SURAT RESMI CETAK A4 -->
+        <div class="print-only">
+            <div class="print-kop-surat">
+                <img src="logo_icon.png?v=2026" alt="Logo Masjid Jami' Al-Ikhlash" class="print-kop-logo">
+                <div class="print-kop-info">
+                    <div class="kop-org">Dewan Kemakmuran Masjid (DKM)</div>
+                    <h1>MASJID JAMI' AL-IKHLASH</h1>
+                    <div class="kop-addr">Kp. Ciborerang RT 001 RW 019, Desa Sangkanhurip, Kec. Katapang, Kab. Bandung 40971</div>
+                    <div class="kop-id">ID Kemenag: 01.4.13.04.07.000044 &nbsp;|&nbsp; DKM Center: 0882-2616-5425</div>
+                </div>
+            </div>
+            <div class="print-doc-meta">
+                <h2>LAPORAN REKAPITULASI BUKU KAS</h2>
+                <p>Periode: <span id="print-periode"></span> &nbsp;|&nbsp; Pos Rekening: <span id="print-rekening"></span></p>
+            </div>
         </div>
 
         <div class="workspace-banking-card">
@@ -733,14 +978,14 @@
 
                 <button class="btn-action" onclick="generateBukuKas()"><i class="fa fa-search"></i> Tampilkan Rekapitulasi</button>
                 <div style="display: flex; gap: 10px; margin-top: 5px;">
-                    <button class="btn-print" style="flex: 1;" onclick="cetakLaporan()"><i class="fa fa-file-pdf"></i> PDF</button>
+                    <button class="btn-print" style="flex: 1;" onclick="cetakLaporan()"><i class="fa fa-file-pdf"></i> Cetak PDF A4</button>
                     <button class="btn-success" style="flex: 1;" onclick="exportCSV()"><i class="fa fa-file-excel"></i> CSV</button>
                 </div>
             </div>
 
             <!-- TOMBOL CETAK 3 NOTA PILIHAN (BERBEDA) -->
             <div class="no-print" style="margin-bottom: 15px;">
-                <button class="btn-warning" onclick="cetakMultiKwitansi()"><i class="fa fa-receipt"></i> 🖨️ Cetak Nota Pilihan (Maks 3 Transaksi Berbeda)</button>
+                <button class="btn-warning" onclick="cetakMultiKwitansi()"><i class="fa fa-receipt"></i> Cetak Nota Pilihan (Maks 3 Transaksi Berbeda)</button>
             </div>
 
             <!-- TOMBOL KHUSUS CETAK DIAGRAM / GRAFIK TRANSAKSI -->
@@ -748,8 +993,8 @@
                 <button class="btn-teal" onclick="cetakDiagramTransaksi()"><i class="fa fa-chart-pie"></i> Cetak Diagram & Grafik Analitik</button>
             </div>
 
-            <!-- CONTAINER GRAFIK DIAGRAM -->
-            <div class="chart-section-box">
+            <!-- CONTAINER GRAFIK DIAGRAM (HANYA TAMPIL DI LAYAR, TIDAK IKUT TERCETAK DI PDF BUKU KAS) -->
+            <div class="chart-section-box no-print">
                 <div class="section-title"><i class="fa fa-chart-bar"></i> Visualisasi Grafik Sirkulasi Kas</div>
                 <div class="chart-container-grid">
                     <div class="chart-card-item">
@@ -760,40 +1005,40 @@
 
             <div class="print-saldo-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
                 <div class="print-saldo-box" style="background: white; padding: 15px; border-radius: 16px; border: 1px solid #e2e8f0; text-align: center;">
-                    <span style="font-size: 11px; font-weight: 700; color: var(--slate-muted); display: block; margin-bottom: 5px;">SALDO AWAL</span>
+                    <span id="lbl-buku-awal" style="font-size: 11px; font-weight: 700; color: var(--slate-muted); display: block; margin-bottom: 5px;">SALDO AWAL</span>
                     <span id="buku-awal" style="font-size: 16px; font-weight: 800;">Rp 0</span>
                 </div>
                 <div class="print-saldo-box" style="background: #ecfdf5; padding: 15px; border-radius: 16px; border: 1px solid #a7f3d0; text-align: center;">
-                    <span style="font-size: 11px; font-weight: 700; color: var(--islamic-green-mint); display: block; margin-bottom: 5px;">SALDO AKHIR</span>
+                    <span id="lbl-buku-akhir" style="font-size: 11px; font-weight: 700; color: var(--islamic-green-mint); display: block; margin-bottom: 5px;">SALDO AKHIR</span>
                     <span id="buku-akhir" style="font-size: 16px; font-weight: 800; color: var(--islamic-green-deep);">Rp 0</span>
                 </div>
             </div>
 
             <div class="section-title no-print"><i class="fa fa-list-alt"></i> Detail Jurnal</div>
             
-            <table style="width: 100%;">
+            <table id="table-bukukas" style="width: 100%;">
                 <thead class="print-only">
                     <tr><th>Tanggal</th><th>Uraian</th><th class="col-rekening">Rekening</th><th>Masuk</th><th>Keluar</th><th>Saldo Berjalan</th><th class="no-print">Aksi</th></tr>
                 </thead>
-                <tbody id="tbody-bukukas"><tr><td colspan="7" style="text-align:center; padding: 20px !important;">Silakan filter dan tampilkan data.</td></tr></tbody>
+                <tbody id="tbody-bukukas"><tr><td colspan="7" style="text-align:center; padding: 20px !important;">Memuat data buku kas...</td></tr></tbody>
             </table>
         </div>
 
         <div class="print-footer print-only">
             <div class="print-footer-box">
                 <p>Mengetahui,</p>
-                <p>Ketua DKM</p>
-                <div class="signature-line">Ketua DKM</div>
+                <p>Ketua DKM Al-Ikhlash</p>
+                <div class="signature-line">Indra Aulia, A.Md.</div>
             </div>
             <div class="print-footer-box">
                 <p>Disetujui,</p>
                 <p>Bendahara DKM</p>
-                <div class="signature-line">Bendahara</div>
+                <div class="signature-line">Firman Risbaya</div>
             </div>
             <div class="print-footer-box">
-                <p>Dicetak: <span class="print-date-now"></span></p>
-                <p>Sekretaris</p>
-                <div class="signature-line print-operator-name">Sekretaris</div>
+                <p>Katapang, <span class="print-date-now"></span></p>
+                <p>Sekretaris DKM</p>
+                <div class="signature-line print-operator-name">Ade Harya Rukmana</div>
             </div>
         </div>
     </div>
@@ -801,10 +1046,21 @@
     <!-- VIEW DJP SPT -->
     <div id="view-djp" class="view-section">
         
-        <div class="print-header print-only">
-            <h1>DKM JAMI AL-IKHLASH</h1>
-            <h2>IKHTISAR SPT 1771 NIRLABA (LAMPIRAN PAJAK)</h2>
-            <p>Tahun Pajak: <span id="print-spt-tahun"></span></p>
+        <!-- KOP SURAT RESMI CETAK A4 -->
+        <div class="print-only">
+            <div class="print-kop-surat">
+                <img src="logo_icon.png?v=2026" alt="Logo Masjid Jami' Al-Ikhlash" class="print-kop-logo">
+                <div class="print-kop-info">
+                    <div class="kop-org">Dewan Kemakmuran Masjid (DKM)</div>
+                    <h1>MASJID JAMI' AL-IKHLASH</h1>
+                    <div class="kop-addr">Kp. Ciborerang RT 001 RW 019, Desa Sangkanhurip, Kec. Katapang, Kab. Bandung 40971</div>
+                    <div class="kop-id">ID Kemenag: 01.4.13.04.07.000044 &nbsp;|&nbsp; DKM Center: 0882-2616-5425</div>
+                </div>
+            </div>
+            <div class="print-doc-meta">
+                <h2>IKHTISAR SPT 1771 NIRLABA (LAMPIRAN PAJAK)</h2>
+                <p>Tahun Pajak: <span id="print-spt-tahun"></span></p>
+            </div>
         </div>
 
         <div class="workspace-banking-card">
@@ -849,18 +1105,18 @@
         <div class="print-footer print-only">
             <div class="print-footer-box">
                 <p>Mengetahui,</p>
-                <p>Ketua DKM</p>
-                <div class="signature-line">Ketua DKM</div>
+                <p>Ketua DKM Al-Ikhlash</p>
+                <div class="signature-line">Indra Aulia, A.Md.</div>
             </div>
             <div class="print-footer-box">
                 <p>Disetujui,</p>
                 <p>Bendahara DKM</p>
-                <div class="signature-line">Bendahara</div>
+                <div class="signature-line">Firman Risbaya</div>
             </div>
             <div class="print-footer-box">
-                <p>Dicetak: <span class="print-date-now"></span></p>
-                <p>Sekretaris</p>
-                <div class="signature-line print-operator-name">Sekretaris</div>
+                <p>Katapang, <span class="print-date-now"></span></p>
+                <p>Sekretaris DKM</p>
+                <div class="signature-line print-operator-name">Ade Harya Rukmana</div>
             </div>
         </div>
     </div>
@@ -933,7 +1189,7 @@
     window.dbAudit = [];
     window.dbDonatur = [];
     window.dbPendingDonatur = [];
-    window.operatorName = "Sekretaris";
+    window.operatorName = "Ade Harya Rukmana";
 
     let adminChartInstance = null;
     let donaturWATerpilih = null;
@@ -953,6 +1209,29 @@
         const digits = String(val || '').replace(/\D/g, '');
         if (!digits) return '';
         return digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+    }
+
+    function ringkasanBesaran(angka) {
+        if (!angka || angka <= 0) return '';
+        if (angka >= 1000000000) return (angka / 1000000000).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' Miliar';
+        if (angka >= 1000000) return (angka / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' Juta';
+        if (angka >= 1000) return (angka / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' Ribu';
+        return angka + ' Rupiah';
+    }
+
+    window.updatePratinjauNominal = function(inputId, previewId) {
+        const inputEl = document.getElementById(inputId);
+        const previewEl = document.getElementById(previewId);
+        if (!inputEl || !previewEl) return;
+
+        const val = parseInt(inputEl.value, 10);
+        if (isNaN(val) || val <= 0) {
+            previewEl.classList.add('empty');
+            previewEl.innerHTML = `<span>Terbaca: Rp 0</span><span class="nominal-preview-sub"></span>`;
+        } else {
+            previewEl.classList.remove('empty');
+            previewEl.innerHTML = `<span>Terbaca: Rp ${formatRp(val)}</span><span class="nominal-preview-sub">${ringkasanBesaran(val)}</span>`;
+        }
     }
 
     window.cekLogin = function() {
@@ -1005,6 +1284,7 @@
         document.getElementById('filter-bulan').value = new Date().getMonth() + 1;
         document.getElementById('filter-donatur-bulan').value = new Date().getMonth() + 1;
         document.getElementById('form-tanggal').valueAsDate = new Date();
+        updatePratinjauNominal('form-donatur-nominal', 'preview-donatur-nominal');
 
         // Listener Transaksi Kas
         onSnapshot(collection(db, "transaksi"), (snapshot) => {
@@ -1015,6 +1295,9 @@
             updateCloudStatus(true);
             renderDashboard();
             renderAdminChart();
+            if(document.getElementById('view-bukukas').classList.contains('active')) {
+                generateBukuKas();
+            }
         }, (error) => {
             updateCloudStatus(false);
             console.error("Firebase sync error: ", error);
@@ -1056,7 +1339,7 @@
     }
 
     window.formatRp = function(angka) { return new Intl.NumberFormat('id-ID').format(angka); }
-    window.updateOperator = function() { window.operatorName = document.getElementById('input-operator').value || "Sekretaris"; }
+    window.updateOperator = function() { window.operatorName = document.getElementById('input-operator').value.trim() || "Ade Harya Rukmana"; }
 
     window.switchView = function(viewId, triggerEl) {
         document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
@@ -1073,7 +1356,7 @@
 
         if(viewId === 'dashboard') renderDashboard();
         if(viewId === 'donatur') { renderAntreanDonatur(); renderDonaturView(); }
-        if(viewId === 'bukukas') { renderBukuKasChart(); }
+        if(viewId === 'bukukas') { generateBukuKas(); renderBukuKasChart(); }
         if(viewId === 'audit') renderAudit();
     }
 
@@ -1082,6 +1365,14 @@
         let d = now.toLocaleDateString('id-ID'); let t = now.toLocaleTimeString('id-ID');
         let logData = { waktu: d + ' ' + t, operator: window.operatorName, aksi: aksi, nominal: nominal, id: txId };
         try { await addDoc(collection(db, "audit"), logData); } catch(e) { console.error(e); }
+    }
+
+    function urutkanTransaksiKronologis(list) {
+        return [...list].sort((a, b) => {
+            const diffTgl = new Date(a.tanggal) - new Date(b.tanggal);
+            if (!isNaN(diffTgl) && diffTgl !== 0) return diffTgl;
+            return String(a.id || '').localeCompare(String(b.id || ''), undefined, { numeric: true });
+        });
     }
 
     // =====================================================================
@@ -1100,7 +1391,6 @@
     }
 
     async function sinkronkanDonaturPublik(donaturObj) {
-        // Hanya menyalin data non-sensitif (tanpa nomor WhatsApp) untuk dibaca portal bayar.html
         if (!donaturObj || !donaturObj.kode) return;
         await setDoc(doc(db, "donatur_public", donaturObj.kode), {
             kode: donaturObj.kode,
@@ -1123,6 +1413,7 @@
             inputNom.value = '';
             inputNom.focus();
         }
+        updatePratinjauNominal('form-donatur-nominal', 'preview-donatur-nominal');
     }
 
     window.simpanDonatur = async function() {
@@ -1191,6 +1482,7 @@
         document.getElementById('form-donatur-rekening').value = d.rekening || 'Umum';
         document.getElementById('form-donatur-nominal').value = d.nominal_komitmen;
         document.getElementById('form-donatur-tgl-ingat').value = d.tgl_ingat || 1;
+        updatePratinjauNominal('form-donatur-nominal', 'preview-donatur-nominal');
 
         document.getElementById('judul-form-donatur').innerHTML = `<i class="fa fa-user-edit"></i> Edit Donatur (${escapeHTML(d.kode)})`;
         document.getElementById('btn-simpan-donatur').innerHTML = '<i class="fa fa-save"></i> Simpan Perubahan';
@@ -1207,6 +1499,7 @@
         document.getElementById('form-donatur-nominal').value = '100000';
         document.getElementById('form-donatur-tgl-ingat').value = '1';
         document.querySelectorAll('.btn-preset-nom').forEach(b => b.classList.remove('active'));
+        updatePratinjauNominal('form-donatur-nominal', 'preview-donatur-nominal');
 
         document.getElementById('judul-form-donatur').innerHTML = '<i class="fa fa-user-plus"></i> Registrasi Donatur Tetap Bulanan';
         document.getElementById('btn-simpan-donatur').innerHTML = '<i class="fa fa-save"></i> Simpan Data Donatur';
@@ -1322,7 +1615,6 @@
         if (!ok) return;
 
         try {
-            // 1. Update status bulan lunas pada profil donatur & donatur_public
             const donaturDoc = window.dbDonatur.find(d => d.kode === item.kode);
             if (donaturDoc) {
                 const existingLunas = Array.isArray(donaturDoc.bulan_lunas) ? donaturDoc.bulan_lunas : [];
@@ -1331,7 +1623,6 @@
                 await sinkronkanDonaturPublik({ ...donaturDoc, bulan_lunas: mergedLunas });
             }
 
-            // 2. Catat otomatis ke Buku Kas (koleksi transaksi) sebagai 1 baris bulat
             const newTxId = 'TX' + Date.now();
             await addDoc(collection(db, "transaksi"), {
                 id: newTxId,
@@ -1342,7 +1633,6 @@
                 uraian: `Donasi Tetap ${item.kode} - ${item.nama} (${bulanLabel})`
             });
 
-            // 3. Catat log audit & hapus dari antrean pending
             await catatAudit('ACC_DONASI', totalTransfer, item.kode);
             await deleteDoc(doc(db, "pending_qris_donatur", pendingId));
 
@@ -1543,7 +1833,7 @@
         document.getElementById('modal-wa-donatur').style.display = 'none';
     }
 
-        window.kirimWADonatur = function(tipePesan) {
+    window.kirimWADonatur = function(tipePesan) {
         if (!donaturWATerpilih) return;
         const d = donaturWATerpilih;
         const waClean = normalizeWA(d.wa);
@@ -1616,9 +1906,8 @@
         tutupModalWADonatur();
     }
 
-
     // =====================================================================
-    // FITUR KAS MASJID EKSISTING (TIDAK DIUBAH FUNGSINYA)
+    // FITUR KAS MASJID UTAMA
     // =====================================================================
     window.healthCheck = function() {
         let issues = []; let saldo = { Umum: 0, Soskem: 0, Renovasi: 0 };
@@ -1640,6 +1929,7 @@
         document.getElementById('form-tanggal').value = tx.tanggal; document.getElementById('form-jenis').value = tx.jenis;
         document.getElementById('form-rekening').value = tx.rekening; document.getElementById('form-nominal').value = tx.nominal;
         document.getElementById('form-uraian').value = tx.uraian; document.getElementById('form-edit-id').value = tx.firebaseId;
+        updatePratinjauNominal('form-nominal', 'preview-form-nominal');
         document.getElementById('judul-form').innerHTML = '<i class="fa fa-edit"></i> Edit Jurnal Transaksi';
         document.getElementById('btn-simpan').innerHTML = '<i class="fa fa-save"></i> Perbarui di Cloud';
         document.getElementById('btn-simpan').style.background = '#0ea5e9'; document.getElementById('btn-batal-edit').style.display = 'flex';
@@ -1649,6 +1939,7 @@
     window.batalEditMode = function() {
         document.getElementById('form-tanggal').valueAsDate = new Date(); document.getElementById('form-nominal').value = '';
         document.getElementById('form-uraian').value = ''; document.getElementById('form-edit-id').value = '';
+        updatePratinjauNominal('form-nominal', 'preview-form-nominal');
         document.getElementById('judul-form').innerHTML = '<i class="fa fa-edit"></i> Formulir Jurnal Baru';
         document.getElementById('btn-simpan').innerHTML = '<i class="fa fa-check-circle"></i> Simpan ke Cloud';
         document.getElementById('btn-simpan').style.background = 'linear-gradient(135deg, var(--islamic-green-mint) 0%, var(--islamic-green-deep) 100%)';
@@ -1673,7 +1964,9 @@
                 await addDoc(collection(db, "transaksi"), { id: newId, tanggal: tgl, jenis: jns, rekening: rek, uraian: uraian, nominal: nominal });
                 catatAudit(`TAMBAH`, nominal, newId); alert("Berhasil Tersimpan di Cloud!"); 
             }
-            document.getElementById('form-uraian').value = ''; document.getElementById('form-nominal').value = ''; switchView('dashboard');
+            document.getElementById('form-uraian').value = ''; document.getElementById('form-nominal').value = '';
+            updatePratinjauNominal('form-nominal', 'preview-form-nominal');
+            switchView('dashboard');
         } catch(err) { alert("Gagal menyimpan ke Firebase: " + err.message); }
     }
 
@@ -1719,28 +2012,31 @@
 
     function renderPrintKwitansi(txArray) {
         let printWin = window.open('', '_blank');
+        if (!printWin) { alert("Mohon izinkan pop-up pada browser Anda untuk mencetak kwitansi."); return; }
         let htmlContent = `
             <!DOCTYPE html>
             <html lang="id">
             <head>
                 <meta charset="UTF-8">
-                <title>Kwitansi Resmi - DKM Al-Ikhlash</title>
+                <title>Kwitansi Resmi - DKM Masjid Jami' Al-Ikhlash</title>
                 <style>
                     @page { size: A4 portrait; margin: 10mm; }
-                    body { font-family: 'Plus Jakarta Sans', sans-serif; padding: 10px; color: #0f172a; margin: 0; }
-                    .receipt-box { border: 1.5px solid #064e3b; padding: 14px; border-radius: 12px; max-width: 100%; margin-bottom: 12px; background: #fff; page-break-inside: avoid; }
-                    .header { text-align: center; border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 8px; }
-                    .header h2 { font-family: 'Cinzel', serif; color: #064e3b; margin: 0 0 2px 0; font-size: 14px; }
-                    .header p { font-size: 9px; color: #64748b; margin: 0; }
-                    .row { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 11px; }
+                    body { font-family: 'Plus Jakarta Sans', sans-serif; padding: 8px; color: #0f172a; margin: 0; }
+                    .receipt-box { border: 1.5px solid #064e3b; padding: 12px 14px; border-radius: 10px; max-width: 100%; margin-bottom: 10px; background: #fff; page-break-inside: avoid; break-inside: avoid; }
+                    .header { display: flex; align-items: center; gap: 10px; border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 6px; margin-bottom: 8px; }
+                    .header img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid #064e3b; }
+                    .header-txt { flex: 1; text-align: center; }
+                    .header-txt h2 { font-family: 'Cinzel', serif; color: #064e3b; margin: 0 0 1px 0; font-size: 13px; }
+                    .header-txt p { font-size: 8.5px; color: #64748b; margin: 0; }
+                    .row { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 10.5px; }
                     .row b { color: #0f172a; }
-                    .amount-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 6px; border-radius: 8px; margin: 8px 0; text-align: center; }
-                    .amount-box span { font-size: 9px; color: #166534; font-weight: bold; text-transform: uppercase; display: block; }
-                    .amount-box h3 { font-size: 16px; color: #15803d; margin: 2px 0 0 0; }
-                    .footer { margin-top: 10px; display: flex; justify-content: space-between; }
-                    .sign-box { text-align: center; width: 45%; }
-                    .sign-box p { font-size: 10px; margin: 1px 0; }
-                    .sign-line { margin-top: 30px; font-weight: bold; text-decoration: underline; font-size: 10px; }
+                    .amount-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 6px; border-radius: 8px; margin: 7px 0; text-align: center; }
+                    .amount-box span { font-size: 8.5px; color: #166534; font-weight: bold; text-transform: uppercase; display: block; }
+                    .amount-box h3 { font-size: 15px; color: #15803d; margin: 2px 0 0 0; }
+                    .footer { margin-top: 8px; display: flex; justify-content: space-between; }
+                    .sign-box { text-align: center; width: 32%; }
+                    .sign-box p { font-size: 9px; margin: 1px 0; }
+                    .sign-line { margin-top: 28px; font-weight: bold; text-decoration: underline; font-size: 9.5px; }
                 </style>
             </head>
             <body>
@@ -1750,12 +2046,15 @@
             htmlContent += `
                 <div class="receipt-box">
                     <div class="header">
-                        <h2>DKM JAMI AL-IKHLASH</h2>
-                        <p>Kp. Ciborerang, Desa Sangkanhurip, Katapang, Kabupaten Bandung</p>
-                        <h3 style="margin-top: 6px; font-size: 11px; text-transform: uppercase; color: #0f766e;">BUKTI KAS / KWITANSI RESMI #${idx + 1}</h3>
+                        <img src="logo_icon.png?v=2026" alt="Logo DKM">
+                        <div class="header-txt">
+                            <h2>DKM MASJID JAMI' AL-IKHLASH</h2>
+                            <p>Kp. Ciborerang RT 001 RW 019, Sangkanhurip, Katapang, Kab. Bandung | ID Kemenag: 01.4.13.04.07.000044</p>
+                            <h3 style="margin-top: 4px; font-size: 10.5px; text-transform: uppercase; color: #0f766e;">BUKTI KAS / KWITANSI RESMI #${idx + 1}</h3>
+                        </div>
                     </div>
-                    <div class="row"><span>ID: <b>${tx.id || '-'}</b></span> <span>Tanggal: <b>${tx.tanggal}</b></span></div>
-                    <div class="row"><span>Jenis: <b>${tx.jenis}</b> | Rekening: <b>Kas ${tx.rekening}</b></span></div>
+                    <div class="row"><span>ID: <b>${escapeHTML(tx.id || '-')}</b></span> <span>Tanggal: <b>${escapeHTML(tx.tanggal)}</b></span></div>
+                    <div class="row"><span>Jenis: <b>${escapeHTML(tx.jenis)}</b> | Pos Rekening: <b>Kas ${escapeHTML(tx.rekening)}</b></span></div>
                     <div class="row"><span>Keterangan: <b>${escapeHTML(tx.uraian)}</b></span></div>
                     
                     <div class="amount-box">
@@ -1765,13 +2064,18 @@
 
                     <div class="footer">
                         <div class="sign-box">
-                            <p>Disetujui,</p>
-                            <p>Bendahara DKM</p>
-                            <div class="sign-line">Bendahara</div>
+                            <p>Mengetahui,</p>
+                            <p>Ketua DKM</p>
+                            <div class="sign-line">Indra Aulia, A.Md.</div>
                         </div>
                         <div class="sign-box">
-                            <p>Bandung, ${new Date().toLocaleDateString('id-ID')}</p>
-                            <p>Sekretaris</p>
+                            <p>Disetujui,</p>
+                            <p>Bendahara DKM</p>
+                            <div class="sign-line">Firman Risbaya</div>
+                        </div>
+                        <div class="sign-box">
+                            <p>Katapang, ${new Date().toLocaleDateString('id-ID')}</p>
+                            <p>Sekretaris DKM</p>
                             <div class="sign-line">${escapeHTML(window.operatorName)}</div>
                         </div>
                     </div>
@@ -1781,7 +2085,7 @@
 
         htmlContent += `
                 <script>
-                    window.onload = function() { window.print(); window.close(); }
+                    window.onload = function() { setTimeout(function() { window.focus(); window.print(); }, 350); }
                 <\/script>
             </body>
             </html>
@@ -1818,7 +2122,7 @@
         document.getElementById('dash-surplus').innerText = 'Rp ' + formatRp(inBln - outBln); 
         document.getElementById('dash-count').innerText = txCount;
 
-        let sorted = [...window.dbKas].sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal)).slice(0, 10);
+        let sorted = urutkanTransaksiKronologis(window.dbKas).reverse().slice(0, 10);
         let tbody = document.getElementById('tbody-latest'); tbody.innerHTML = '';
         sorted.forEach(tx => {
             tbody.innerHTML += `<tr><td>${tx.tanggal}</td><td class="print-only">${tx.rekening}</td><td>${escapeHTML(tx.uraian)}</td>
@@ -1873,7 +2177,7 @@
     }
 
     window.renderBukuKasChart = function() {
-        setTimeout(() => { renderAdminChart(); }, 200);
+        setTimeout(() => { renderAdminChart(); }, 150);
     }
 
     window.toggleFilterMode = function() {
@@ -1899,6 +2203,7 @@
 
     window.cetakDiagramTransaksi = function() {
         let printWindow = window.open('', '_blank');
+        if (!printWindow) { alert("Mohon izinkan pop-up pada browser Anda untuk mencetak diagram."); return; }
         let chartCanvas = document.getElementById('adminChartBar');
         let chartImageUrl = chartCanvas ? chartCanvas.toDataURL('image/png') : '';
         
@@ -1915,26 +2220,37 @@
             <html lang="id">
             <head>
                 <meta charset="UTF-8">
-                <title>Cetak Diagram Transaksi - DKM Al-Ikhlash</title>
+                <title>Cetak Diagram Transaksi - DKM Masjid Jami' Al-Ikhlash</title>
                 <style>
-                    body { font-family: 'Plus Jakarta Sans', sans-serif; padding: 25px; color: #0f172a; text-align: center; }
-                    h1 { font-family: 'Cinzel', serif; font-size: 20px; color: #064e3b; margin-bottom: 3px; }
-                    h2 { font-size: 13px; color: #64748b; margin-bottom: 15px; text-transform: uppercase; }
+                    @page { size: A4 portrait; margin: 12mm; }
+                    body { font-family: 'Plus Jakarta Sans', sans-serif; padding: 10px; color: #0f172a; text-align: center; }
+                    .kop { display: flex; align-items: center; gap: 12px; border-bottom: 3px double #064e3b; padding-bottom: 8px; margin-bottom: 12px; }
+                    .kop img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1.5px solid #064e3b; }
+                    .kop-txt { flex: 1; text-align: center; }
+                    .kop-txt h1 { font-family: 'Cinzel', serif; font-size: 18px; color: #064e3b; margin: 0 0 2px 0; }
+                    .kop-txt p { font-size: 10px; color: #475569; margin: 0; }
+                    h2 { font-size: 13px; color: #0f172a; margin-bottom: 12px; text-transform: uppercase; }
                     .summary-box { display: flex; justify-content: space-around; margin-bottom: 15px; border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; background: #f8fafc; }
-                    .summary-item span { display: block; font-size: 11px; color: #64748b; font-weight: bold; text-transform: uppercase; }
+                    .summary-item span { display: block; font-size: 10px; color: #64748b; font-weight: bold; text-transform: uppercase; }
                     .summary-item b { font-size: 14px; }
                     .txt-in { color: #10b981; }
                     .txt-out { color: #ef4444; }
-                    .chart-box { max-width: 700px; margin: 0 auto; border: 1px solid #cbd5e1; padding: 10px; border-radius: 10px; }
-                    img { width: 100%; height: auto; }
-                    .footer { margin-top: 30px; display: flex; justify-content: space-between; }
-                    .sign { text-align: center; width: 30%; }
-                    .sign p { font-size: 11px; margin: 2px 0; }
-                    .line { margin-top: 45px; border-bottom: 1px solid black; font-weight: bold; font-size: 11px; }
+                    .chart-box { max-width: 700px; margin: 0 auto; border: 1px solid #cbd5e1; padding: 12px; border-radius: 10px; }
+                    img.chart-img { width: 100%; height: auto; }
+                    .footer { margin-top: 25px; display: flex; justify-content: space-between; }
+                    .sign { text-align: center; width: 31%; }
+                    .sign p { font-size: 10.5px; margin: 2px 0; }
+                    .line { margin-top: 42px; text-decoration: underline; font-weight: bold; font-size: 11px; }
                 </style>
             </head>
             <body>
-                <h1>DKM JAMI AL-IKHLASH</h1>
+                <div class="kop">
+                    <img src="logo_icon.png?v=2026" alt="Logo DKM">
+                    <div class="kop-txt">
+                        <h1>DKM MASJID JAMI' AL-IKHLASH</h1>
+                        <p>Kp. Ciborerang RT 001 RW 019, Sangkanhurip, Katapang, Kab. Bandung | ID Kemenag: 01.4.13.04.07.000044</p>
+                    </div>
+                </div>
                 <h2>DIAGRAM VISUALISASI SIRKULASI KAS KEUANGAN</h2>
                 
                 <div class="summary-box">
@@ -1953,27 +2269,27 @@
                 </div>
 
                 <div class="chart-box">
-                    <img src="${chartImageUrl}" alt="Grafik Sirkulasi Kas">
+                    <img class="chart-img" src="${chartImageUrl}" alt="Grafik Sirkulasi Kas">
                 </div>
                 <div class="footer">
                     <div class="sign">
                         <p>Mengetahui,</p>
-                        <p>Ketua DKM</p>
-                        <div class="line">Ketua DKM</div>
+                        <p>Ketua DKM Al-Ikhlash</p>
+                        <div class="line">Indra Aulia, A.Md.</div>
                     </div>
                     <div class="sign">
                         <p>Disetujui,</p>
                         <p>Bendahara DKM</p>
-                        <div class="line">Bendahara</div>
+                        <div class="line">Firman Risbaya</div>
                     </div>
                     <div class="sign">
-                        <p>Dicetak: ${new Date().toLocaleDateString('id-ID')}</p>
-                        <p>Sekretaris</p>
+                        <p>Katapang, ${new Date().toLocaleDateString('id-ID')}</p>
+                        <p>Sekretaris DKM</p>
                         <div class="line">${escapeHTML(window.operatorName)}</div>
                     </div>
                 </div>
                 <script>
-                    window.onload = function() { window.print(); window.close(); }
+                    window.onload = function() { setTimeout(function() { window.focus(); window.print(); }, 350); }
                 <\/script>
             </body>
             </html>
@@ -1981,13 +2297,32 @@
         printWindow.document.close();
     }
 
+    function buatBarisBukuKasHTML(tx, nIn, nOut, saldoBerjalan, isSearchMode) {
+        return `<tr>
+            <td class="no-print" style="width: 30px; text-align: center;"><input type="checkbox" class="print-kwitansi-cb" data-id="${tx.firebaseId}" style="width: 18px; height: 18px; cursor: pointer;"></td>
+            <td>${escapeHTML(tx.tanggal)}</td>
+            <td>${escapeHTML(tx.uraian)}</td>
+            <td class="col-rekening">${escapeHTML(tx.rekening)}</td>
+            <td class="txt-in">${nIn > 0 ? 'Rp ' + formatRp(nIn) : '-'}</td>
+            <td class="txt-out">${nOut > 0 ? 'Rp ' + formatRp(nOut) : '-'}</td>
+            <td style="font-weight:bold;">${isSearchMode ? 'Mutasi: ' + (nIn > 0 ? '+Rp ' + formatRp(nIn) : '-Rp ' + formatRp(nOut)) : 'Rp ' + formatRp(saldoBerjalan)}</td>
+            <td class="no-print action-btns">
+                <button class="btn-sm bg-purple" onclick="cetakKwitansi('${tx.firebaseId}')" title="Cetak Kwitansi"><i class="fa fa-receipt"></i> Nota</button>
+                <button class="btn-sm bg-blue" onclick="editTransaksiInit('${tx.firebaseId}')"><i class="fa fa-edit"></i> Edit</button>
+                <button class="btn-sm bg-red" onclick="hapusTransaksi('${tx.firebaseId}', ${tx.nominal})"><i class="fa fa-trash"></i> Hapus</button>
+            </td>
+        </tr>`;
+    }
+
     window.generateBukuKas = function() {
         let mode = document.getElementById('filter-mode').value;
         let fRek = document.getElementById('filter-rekening').value;
-        let fSearch = (document.getElementById('filter-search').value || "").toLowerCase();
-        let sortedDB = [...window.dbKas].sort((a,b) => new Date(a.tanggal) - new Date(b.tanggal));
+        let fSearch = (document.getElementById('filter-search').value || "").trim().toLowerCase();
+        let isSearchMode = fSearch.length > 0;
+        let sortedDB = urutkanTransaksiKronologis(window.dbKas);
 
         let saldoAwal = 0, saldoBerjalan = 0;
+        let totalMasukFilter = 0, totalKeluarFilter = 0;
         let tbody = document.getElementById('tbody-bukukas'); tbody.innerHTML = '';
         let hasData = false;
 
@@ -1999,8 +2334,8 @@
                 if(fRek !== 'Semua' && tx.rekening !== fRek) return;
                 let d = new Date(tx.tanggal); let tM = d.getMonth() + 1; let tY = d.getFullYear();
                 if(tY < fTahun || (tY === fTahun && tM < fBulan)) {
-                    if(tx.jenis === 'Masuk') saldoAwal += parseInt(tx.nominal);
-                    if(tx.jenis === 'Keluar') saldoAwal -= parseInt(tx.nominal);
+                    if(tx.jenis === 'Masuk') saldoAwal += parseInt(tx.nominal) || 0;
+                    if(tx.jenis === 'Keluar') saldoAwal -= parseInt(tx.nominal) || 0;
                 }
             });
             saldoBerjalan = saldoAwal;
@@ -2009,22 +2344,15 @@
                 if(fRek !== 'Semua' && tx.rekening !== fRek) return;
                 let d = new Date(tx.tanggal); let tM = d.getMonth() + 1; let tY = d.getFullYear();
                 if(tY === fTahun && tM === fBulan) {
-                    if(fSearch && !tx.uraian.toLowerCase().includes(fSearch)) return;
+                    if(isSearchMode && !String(tx.uraian || '').toLowerCase().includes(fSearch)) return;
                     hasData = true;
-                    let nIn = tx.jenis === 'Masuk' ? parseInt(tx.nominal) : 0; 
-                    let nOut = tx.jenis === 'Keluar' ? parseInt(tx.nominal) : 0;
+                    let nIn = tx.jenis === 'Masuk' ? (parseInt(tx.nominal) || 0) : 0; 
+                    let nOut = tx.jenis === 'Keluar' ? (parseInt(tx.nominal) || 0) : 0;
+                    totalMasukFilter += nIn;
+                    totalKeluarFilter += nOut;
                     saldoBerjalan += nIn; saldoBerjalan -= nOut;
 
-                    tbody.innerHTML += `<tr>
-                        <td class="no-print" style="width: 30px; text-align: center;"><input type="checkbox" class="print-kwitansi-cb" data-id="${tx.firebaseId}" style="width: 18px; height: 18px; cursor: pointer;"></td>
-                        <td>${tx.tanggal}</td><td>${escapeHTML(tx.uraian)}</td><td class="col-rekening">${tx.rekening}</td>
-                        <td class="txt-in">${nIn > 0 ? 'Rp ' + formatRp(nIn) : '-'}</td><td class="txt-out">${nOut > 0 ? 'Rp ' + formatRp(nOut) : '-'}</td>
-                        <td style="font-weight:bold;">Rp ${formatRp(saldoBerjalan)}</td>
-                        <td class="no-print action-btns">
-                            <button class="btn-sm bg-purple" onclick="cetakKwitansi('${tx.firebaseId}')" title="Cetak Kwitansi"><i class="fa fa-receipt"></i> Nota</button>
-                            <button class="btn-sm bg-blue" onclick="editTransaksiInit('${tx.firebaseId}')"><i class="fa fa-edit"></i> Edit</button>
-                            <button class="btn-sm bg-red" onclick="hapusTransaksi('${tx.firebaseId}', ${tx.nominal})"><i class="fa fa-trash"></i> Hapus</button>
-                        </td></tr>`;
+                    tbody.innerHTML += buatBarisBukuKasHTML(tx, nIn, nOut, saldoBerjalan, isSearchMode);
                 }
             });
         } 
@@ -2039,8 +2367,8 @@
                 let txValue = (tY * 12) + tM;
                 let startValue = (fTahun * 12) + bulanMulai;
                 if(txValue < startValue) {
-                    if(tx.jenis === 'Masuk') saldoAwal += parseInt(tx.nominal);
-                    if(tx.jenis === 'Keluar') saldoAwal -= parseInt(tx.nominal);
+                    if(tx.jenis === 'Masuk') saldoAwal += parseInt(tx.nominal) || 0;
+                    if(tx.jenis === 'Keluar') saldoAwal -= parseInt(tx.nominal) || 0;
                 }
             });
             saldoBerjalan = saldoAwal;
@@ -2053,22 +2381,15 @@
                 let endValue = (fTahun * 12) + bulanSelesai;
 
                 if(txValue >= startValue && txValue <= endValue) {
-                    if(fSearch && !tx.uraian.toLowerCase().includes(fSearch)) return;
+                    if(isSearchMode && !String(tx.uraian || '').toLowerCase().includes(fSearch)) return;
                     hasData = true;
-                    let nIn = tx.jenis === 'Masuk' ? parseInt(tx.nominal) : 0; 
-                    let nOut = tx.jenis === 'Keluar' ? parseInt(tx.nominal) : 0;
+                    let nIn = tx.jenis === 'Masuk' ? (parseInt(tx.nominal) || 0) : 0; 
+                    let nOut = tx.jenis === 'Keluar' ? (parseInt(tx.nominal) || 0) : 0;
+                    totalMasukFilter += nIn;
+                    totalKeluarFilter += nOut;
                     saldoBerjalan += nIn; saldoBerjalan -= nOut;
 
-                    tbody.innerHTML += `<tr>
-                        <td class="no-print" style="width: 30px; text-align: center;"><input type="checkbox" class="print-kwitansi-cb" data-id="${tx.firebaseId}" style="width: 18px; height: 18px; cursor: pointer;"></td>
-                        <td>${tx.tanggal}</td><td>${escapeHTML(tx.uraian)}</td><td class="col-rekening">${tx.rekening}</td>
-                        <td class="txt-in">${nIn > 0 ? 'Rp ' + formatRp(nIn) : '-'}</td><td class="txt-out">${nOut > 0 ? 'Rp ' + formatRp(nOut) : '-'}</td>
-                        <td style="font-weight:bold;">Rp ${formatRp(saldoBerjalan)}</td>
-                        <td class="no-print action-btns">
-                            <button class="btn-sm bg-purple" onclick="cetakKwitansi('${tx.firebaseId}')" title="Cetak Kwitansi"><i class="fa fa-receipt"></i> Nota</button>
-                            <button class="btn-sm bg-blue" onclick="editTransaksiInit('${tx.firebaseId}')"><i class="fa fa-edit"></i> Edit</button>
-                            <button class="btn-sm bg-red" onclick="hapusTransaksi('${tx.firebaseId}', ${tx.nominal})"><i class="fa fa-trash"></i> Hapus</button>
-                        </td></tr>`;
+                    tbody.innerHTML += buatBarisBukuKasHTML(tx, nIn, nOut, saldoBerjalan, isSearchMode);
                 }
             });
         } 
@@ -2078,28 +2399,36 @@
 
             sortedDB.forEach(tx => {
                 if(fRek !== 'Semua' && tx.rekening !== fRek) return;
-                if(fSearch && !tx.uraian.toLowerCase().includes(fSearch)) return;
+                if(isSearchMode && !String(tx.uraian || '').toLowerCase().includes(fSearch)) return;
                 hasData = true;
-                let nIn = tx.jenis === 'Masuk' ? parseInt(tx.nominal) : 0; 
-                let nOut = tx.jenis === 'Keluar' ? parseInt(tx.nominal) : 0;
+                let nIn = tx.jenis === 'Masuk' ? (parseInt(tx.nominal) || 0) : 0; 
+                let nOut = tx.jenis === 'Keluar' ? (parseInt(tx.nominal) || 0) : 0;
+                totalMasukFilter += nIn;
+                totalKeluarFilter += nOut;
                 saldoBerjalan += nIn; saldoBerjalan -= nOut;
 
-                tbody.innerHTML += `<tr>
-                    <td class="no-print" style="width: 30px; text-align: center;"><input type="checkbox" class="print-kwitansi-cb" data-id="${tx.firebaseId}" style="width: 18px; height: 18px; cursor: pointer;"></td>
-                    <td>${tx.tanggal}</td><td>${escapeHTML(tx.uraian)}</td><td class="col-rekening">${tx.rekening}</td>
-                    <td class="txt-in">${nIn > 0 ? 'Rp ' + formatRp(nIn) : '-'}</td><td class="txt-out">${nOut > 0 ? 'Rp ' + formatRp(nOut) : '-'}</td>
-                    <td style="font-weight:bold;">Rp ${formatRp(saldoBerjalan)}</td>
-                    <td class="no-print action-btns">
-                        <button class="btn-sm bg-purple" onclick="cetakKwitansi('${tx.firebaseId}')" title="Cetak Kwitansi"><i class="fa fa-receipt"></i> Nota</button>
-                        <button class="btn-sm bg-blue" onclick="editTransaksiInit('${tx.firebaseId}')"><i class="fa fa-edit"></i> Edit</button>
-                        <button class="btn-sm bg-red" onclick="hapusTransaksi('${tx.firebaseId}', ${tx.nominal})"><i class="fa fa-trash"></i> Hapus</button>
-                    </td></tr>`;
+                tbody.innerHTML += buatBarisBukuKasHTML(tx, nIn, nOut, saldoBerjalan, isSearchMode);
             });
         }
 
         if(!hasData) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 20px !important;">Tidak ada data pada periode ini.</td></tr>`;
-        document.getElementById('buku-awal').innerText = 'Rp ' + formatRp(saldoAwal); 
-        document.getElementById('buku-akhir').innerText = 'Rp ' + formatRp(saldoBerjalan);
+
+        const lblAwal = document.getElementById('lbl-buku-awal');
+        const lblAkhir = document.getElementById('lbl-buku-akhir');
+        const elAwal = document.getElementById('buku-awal');
+        const elAkhir = document.getElementById('buku-akhir');
+
+        if (isSearchMode) {
+            lblAwal.innerText = 'TOTAL MASUK (HASIL CARI)';
+            lblAkhir.innerText = 'TOTAL KELUAR (HASIL CARI)';
+            elAwal.innerText = 'Rp ' + formatRp(totalMasukFilter);
+            elAkhir.innerText = 'Rp ' + formatRp(totalKeluarFilter);
+        } else {
+            lblAwal.innerText = 'SALDO AWAL';
+            lblAkhir.innerText = 'SALDO AKHIR';
+            elAwal.innerText = 'Rp ' + formatRp(saldoAwal); 
+            elAkhir.innerText = 'Rp ' + formatRp(saldoBerjalan);
+        }
     }
 
     window.generateSPT = function() {
@@ -2130,32 +2459,40 @@
         let mode = document.getElementById('filter-mode').value;
         let fRek = document.getElementById('filter-rekening').value;
         let fTahun = document.getElementById('filter-tahun').value;
+        let fSearch = (document.getElementById('filter-search').value || "").trim();
         
         let elPeriode = document.getElementById('print-periode');
         if(elPeriode) {
+            let teksPeriode = '';
             if(mode === 'bulan') {
                 let fBulan = parseInt(document.getElementById('filter-bulan').value);
-                elPeriode.innerText = mNames[fBulan-1] + ' ' + fTahun;
+                teksPeriode = mNames[fBulan-1] + ' ' + fTahun;
             } else if(mode === 'rentang') {
                 let mStart = parseInt(document.getElementById('filter-bulan-mulai').value);
                 let mEnd = parseInt(document.getElementById('filter-bulan-selesai').value);
-                elPeriode.innerText = mNames[mStart-1] + ' s.d. ' + mNames[mEnd-1] + ' ' + fTahun;
+                teksPeriode = mNames[mStart-1] + ' s.d. ' + mNames[mEnd-1] + ' ' + fTahun;
             } else if(mode === 'semua') {
-                elPeriode.innerText = 'Semua Bulan (Keseluruhan Data)';
+                teksPeriode = 'Semua Bulan (Keseluruhan Data)';
             }
+            if (fSearch) teksPeriode += ` (Filter: "${fSearch}")`;
+            elPeriode.innerText = teksPeriode;
         }
         
         let elRek = document.getElementById('print-rekening');
-        if(elRek) elRek.innerText = fRek === 'Semua' ? 'Semua Buku' : ('Kas ' + fRek);
+        if(elRek) elRek.innerText = fRek === 'Semua' ? 'Semua Buku Kas' : ('Kas ' + fRek);
         
         let elTahunSPT = document.getElementById('print-spt-tahun');
         if(elTahunSPT) elTahunSPT.innerText = document.getElementById('filter-tahun-spt').value;
 
-        document.querySelectorAll('.print-date-now').forEach(el => el.innerText = new Date().toLocaleDateString('id-ID'));
+        document.querySelectorAll('.print-date-now').forEach(el => el.innerText = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
         document.querySelectorAll('.print-operator-name').forEach(el => el.innerText = window.operatorName);
     }
 
-    window.cetakLaporan = function() { setPrintMeta(); window.print(); }
+    window.cetakLaporan = function() {
+        generateBukuKas();
+        setPrintMeta();
+        window.print();
+    }
     window.cetakSPT = function() {
         if(document.getElementById('spt-content').style.display === 'none') { alert("Harap Kalkulasi SPT terlebih dahulu sebelum mencetak!"); return; }
         setPrintMeta(); window.print(); 
@@ -2164,20 +2501,34 @@
     function renderAudit() {
         let tbody = document.getElementById('tbody-audit'); tbody.innerHTML = '';
         [...window.dbAudit].reverse().forEach(log => {
-            tbody.innerHTML += `<tr><td>${log.waktu}</td><td><b>${escapeHTML(log.operator)}</b></td><td>${log.id || '-'}</td><td>${log.aksi}</td><td>Rp ${formatRp(log.nominal)}</td></tr>`;
+            tbody.innerHTML += `<tr><td>${escapeHTML(log.waktu)}</td><td><b>${escapeHTML(log.operator)}</b></td><td>${escapeHTML(log.id || '-')}</td><td>${escapeHTML(log.aksi)}</td><td>Rp ${formatRp(log.nominal)}</td></tr>`;
         });
     }
 
+    function csvEscape(val) {
+        const s = String(val == null ? '' : val).replace(/"/g, '""');
+        return `"${s}"`;
+    }
+
     window.exportCSV = function() {
-        let csvContent = "data:text/csv;charset=utf-8,ID,Tanggal,Jenis,Rekening,Nominal,Uraian\n";
-        [...window.dbKas].forEach(function(rowArray) {
-            let row = `${rowArray.id || '-'},${rowArray.tanggal},${rowArray.jenis},${rowArray.rekening},${rowArray.nominal},"${rowArray.uraian}"`;
-            csvContent += row + "\r\n";
+        const lines = ["ID,Tanggal,Jenis,Rekening,Nominal,Uraian"];
+        urutkanTransaksiKronologis(window.dbKas).forEach(rowArray => {
+            lines.push([
+                csvEscape(rowArray.id || '-'),
+                csvEscape(rowArray.tanggal),
+                csvEscape(rowArray.jenis),
+                csvEscape(rowArray.rekening),
+                Number(rowArray.nominal) || 0,
+                csvEscape(rowArray.uraian)
+            ].join(','));
         });
-        var encodedUri = encodeURI(csvContent);
-        var link = document.createElement("a"); link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `Data_Kasmasjid_Firebase_${new Date().toISOString().split('T')[0]}.csv`);
-        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Data_Kasmasjid_Firebase_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     }
 
     window.backupJSON = function() {
@@ -2203,26 +2554,57 @@
                     throw new Error("Struktur file JSON tidak dikenali.");
                 }
 
+                // Kumpulan ID & sidik jari transaksi yang sudah ada di Cloud (Anti-Duplikasi)
+                const existingIds = new Set(window.dbKas.map(t => String(t.id || '').trim()).filter(Boolean));
+                const existingFingerprints = new Set(
+                    window.dbKas.map(t => `${t.tanggal}|${t.jenis}|${t.rekening}|${parseInt(t.nominal, 10) || 0}|${String(t.uraian || '').trim().toLowerCase()}`)
+                );
+
                 let count = 0;
+                let skippedTx = 0;
+
                 for(let tx of arrayData) {
+                    const txIdClean = String(tx.id || '').trim();
+                    const tglClean = tx.tanggal || new Date().toISOString().split('T')[0];
+                    const jnsClean = tx.jenis || tx.arus || 'Masuk';
+                    const rekClean = tx.rekening || (tx.alokasiKartu?.includes('Soskem') ? 'Soskem' : 'Umum');
+                    const nomClean = parseInt(tx.nominal, 10) || 0;
+                    const uraianClean = String(tx.uraian || tx.keterangan || 'Data Migrasi').trim();
+                    const fingerprint = `${tglClean}|${jnsClean}|${rekClean}|${nomClean}|${uraianClean.toLowerCase()}`;
+
+                    if ((txIdClean && existingIds.has(txIdClean)) || existingFingerprints.has(fingerprint)) {
+                        skippedTx++;
+                        continue;
+                    }
+
+                    const finalId = txIdClean || ('TX' + Date.now() + Math.floor(Math.random() * 1000));
                     let cleanTx = {
-                        id: tx.id || 'TX' + Math.random(),
-                        tanggal: tx.tanggal || new Date().toISOString().split('T')[0],
-                        jenis: tx.jenis || tx.arus || 'Masuk',
-                        rekening: tx.rekening || (tx.alokasiKartu?.includes('Soskem') ? 'Soskem' : 'Umum'),
-                        nominal: parseInt(tx.nominal) || 0,
-                        uraian: tx.uraian || tx.keterangan || 'Data Migrasi'
+                        id: finalId,
+                        tanggal: tglClean,
+                        jenis: jnsClean,
+                        rekening: rekClean,
+                        nominal: nomClean,
+                        uraian: uraianClean
                     };
                     await addDoc(collection(db, "transaksi"), cleanTx);
+                    existingIds.add(finalId);
+                    existingFingerprints.add(fingerprint);
                     count++;
                 }
 
+                const existingDonaturCodes = new Set(window.dbDonatur.map(x => String(x.kode || '').trim().toUpperCase()));
                 let donaturCount = 0;
+                let skippedDonatur = 0;
+
                 if (rawData.donatur && Array.isArray(rawData.donatur)) {
                     for (let d of rawData.donatur) {
-                        if (!d.kode || window.dbDonatur.some(x => x.kode === d.kode)) continue;
+                        const kodeClean = String(d.kode || '').trim().toUpperCase();
+                        if (!kodeClean || existingDonaturCodes.has(kodeClean)) {
+                            skippedDonatur++;
+                            continue;
+                        }
                         const cleanDonatur = {
-                            kode: d.kode,
+                            kode: kodeClean,
                             nama: d.nama || 'Donatur',
                             wa: d.wa || '',
                             rekening: d.rekening || 'Umum',
@@ -2233,14 +2615,20 @@
                         };
                         await addDoc(collection(db, "donatur"), cleanDonatur);
                         await sinkronkanDonaturPublik(cleanDonatur);
+                        existingDonaturCodes.add(kodeClean);
                         donaturCount++;
                     }
                 }
 
-                alert(`Berhasil memulihkan ${count} transaksi dan ${donaturCount} data donatur ke Cloud Firebase!`); 
-                window.location.reload(); 
+                alert(
+                    `Proses Restore Selesai!\n` +
+                    `• Transaksi baru ditambahkan: ${count} (Duplikat dilewati: ${skippedTx})\n` +
+                    `• Donatur baru ditambahkan: ${donaturCount} (Duplikat dilewati: ${skippedDonatur})`
+                ); 
+                e.target.value = '';
             } catch(err) { 
                 alert("Gagal memproses file JSON: " + err.message); 
+                e.target.value = '';
             }
         };
         reader.readAsText(file);
