@@ -70,6 +70,7 @@
             font-size: 110px;
             opacity: 0.07;
             color: #ffffff;
+            pointer-events: none;
         }
 
         .header-logo {
@@ -122,6 +123,8 @@
 
         /* TAB PEMILIH PROGRAM */
         .program-tabs {
+            position: relative;
+            z-index: 5;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
@@ -754,6 +757,15 @@
 
     let programAktif = "DONATUR_BARU";
 
+    function escapeHTML(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
     function formatRp(angka) {
         return new Intl.NumberFormat('id-ID').format(angka || 0);
     }
@@ -795,8 +807,8 @@
             btnDonatur.classList.remove('active');
             btnRajab.classList.add('active', 'rajab-theme');
 
-            formTitle.innerHTML = '<i class="fa fa-mosque" style="color: #d97706;"></i> Infak Kegiatan PHBI Rajab';
-            formSubtitle.innerHTML = 'Salurkan partisipasi infak/donasi kegiatan <b>PHBI Rajab Masjid Jami' Al-Ikhlash</b> melalui QRIS resmi masjid. Dana tercatat otomatis pada pembukuan digital <b>Kas Umum</b>.';
+            formTitle.innerHTML = `<i class="fa fa-mosque" style="color: #d97706;"></i> Infak Kegiatan PHBI Rajab`;
+            formSubtitle.innerHTML = `Salurkan partisipasi infak/donasi kegiatan <b>PHBI Rajab Masjid Jami' Al-Ikhlash</b> melalui QRIS resmi masjid. Dana tercatat otomatis pada pembukuan digital <b>Kas Umum</b>.`;
 
             groupRutin.style.display = 'none';
             groupAlamat.style.display = 'none';
@@ -808,8 +820,8 @@
             btnRajab.classList.remove('active', 'rajab-theme');
             btnDonatur.classList.add('active');
 
-            formTitle.innerHTML = '<i class="fa fa-user-plus" style="color: var(--emerald-mint);"></i> Pendaftaran Donatur Tetap Bulanan';
-            formSubtitle.innerHTML = 'Daftarkan diri Anda sebagai <b>Donatur Tetap Bulanan</b> Masjid Jami' Al-Ikhlash. Penyaluran perdana melalui QRIS ini otomatis mengaktifkan ID Donatur Anda pada pembukuan digital <b>Kas Umum</b>.';
+            formTitle.innerHTML = `<i class="fa fa-user-plus" style="color: var(--emerald-mint);"></i> Pendaftaran Donatur Tetap Bulanan`;
+            formSubtitle.innerHTML = `Daftarkan diri Anda sebagai <b>Donatur Tetap Bulanan</b> Masjid Jami' Al-Ikhlash. Penyaluran perdana melalui QRIS ini otomatis mengaktifkan ID Donatur Anda pada pembukuan digital <b>Kas Umum</b>.`;
 
             groupRutin.style.display = 'block';
             groupAlamat.style.display = 'block';
@@ -928,32 +940,21 @@
             };
 
             waText =
-                `Assalamu'alaikum Warahmatullahi Wabarakatuh Admin DKM Masjid Jami' Al-Ikhlash 🌿
-
-` +
-                `Saya ingin mengonfirmasi *Pendaftaran Donatur Tetap Bulanan Baru* & pembayaran perdana via *QRIS Masjid*:
-
-` +
-                `• *Nama:* ${nama}
-` +
-                `• *No. WhatsApp:* ${wa}
-` +
-                `• *Komitmen Bulanan:* Rp ${formatRp(nominal)}
-` +
-                `• *Mulai Bulan:* ${bulanLabel}
-` +
-                `• *Pos Rekening:* Kas Umum
-` +
-                (catatan ? `• *Doa/Catatan:* ${catatan}
-` : '') +
-                `
-Mohon dicek mutasi QRIS-nya dan diaktifkan kepesertaan donatur tetapnya. Jazakumullahu khairan katsiran.`;
+                `Assalamu'alaikum Warahmatullahi Wabarakatuh Admin DKM Masjid Jami' Al-Ikhlash 🌿\n\n` +
+                `Saya ingin mengonfirmasi *Pendaftaran Donatur Tetap Bulanan Baru* & pembayaran perdana via *QRIS Masjid*:\n\n` +
+                `• *Nama:* ${nama}\n` +
+                `• *No. WhatsApp:* ${wa}\n` +
+                `• *Komitmen Bulanan:* Rp ${formatRp(nominal)}\n` +
+                `• *Mulai Bulan:* ${bulanLabel}\n` +
+                `• *Pos Rekening:* Kas Umum\n` +
+                (catatan ? `• *Doa/Catatan:* ${catatan}\n` : '') +
+                `\nMohon dicek mutasi QRIS-nya dan diaktifkan kepesertaan donatur tetapnya. Jazakumullahu khairan katsiran.`;
 
             summaryHTML = `
                 <div class="receipt-row"><span>Program</span><strong>Daftar Donatur Tetap Bulanan</strong></div>
-                <div class="receipt-row"><span>Nama Donatur</span><strong>${nama}</strong></div>
-                <div class="receipt-row"><span>No. WhatsApp</span><strong>${wa}</strong></div>
-                <div class="receipt-row"><span>Mulai Periode</span><strong>${bulanLabel}</strong></div>
+                <div class="receipt-row"><span>Nama Donatur</span><strong>${escapeHTML(nama)}</strong></div>
+                <div class="receipt-row"><span>No. WhatsApp</span><strong>${escapeHTML(wa)}</strong></div>
+                <div class="receipt-row"><span>Mulai Periode</span><strong>${escapeHTML(bulanLabel)}</strong></div>
                 <div class="receipt-row"><span>Nominal QRIS</span><strong style="color:#047857;">Rp ${formatRp(nominal)}</strong></div>
                 <div class="receipt-row"><span>Pos Rekening</span><strong>Kas Umum</strong></div>
             `;
@@ -974,29 +975,20 @@ Mohon dicek mutasi QRIS-nya dan diaktifkan kepesertaan donatur tetapnya. Jazakum
             };
 
             waText =
-                `Assalamu'alaikum Warahmatullahi Wabarakatuh Admin DKM Masjid Jami' Al-Ikhlash 🌿
-
-` +
-                `Saya mengonfirmasi penyaluran *Infak Kegiatan PHBI Rajab* melalui *QRIS Resmi Masjid*:
-
-` +
-                `• *Nama Donatur:* ${nama}
-` +
-                `• *Nominal Infak:* Rp ${formatRp(nominal)}
-` +
-                `• *Pos Rekening:* Kas Umum (PHBI Rajab)
-` +
-                (catatan ? `• *Doa/Catatan:* ${catatan}
-` : '') +
-                `
-Mohon dicek mutasi QRIS-nya. Semoga kegiatan PHBI Rajab berjalan lancar dan penuh keberkahan. Aamiin.`;
+                `Assalamu'alaikum Warahmatullahi Wabarakatuh Admin DKM Masjid Jami' Al-Ikhlash 🌿\n\n` +
+                `Saya mengonfirmasi penyaluran *Infak Kegiatan PHBI Rajab* melalui *QRIS Resmi Masjid*:\n\n` +
+                `• *Nama Donatur:* ${nama}\n` +
+                `• *Nominal Infak:* Rp ${formatRp(nominal)}\n` +
+                `• *Pos Rekening:* Kas Umum (PHBI Rajab)\n` +
+                (catatan ? `• *Doa/Catatan:* ${catatan}\n` : '') +
+                `\nMohon dicek mutasi QRIS-nya. Semoga kegiatan PHBI Rajab berjalan lancar dan penuh keberkahan. Aamiin.`;
 
             summaryHTML = `
                 <div class="receipt-row"><span>Program</span><strong>Infak Kegiatan PHBI Rajab</strong></div>
-                <div class="receipt-row"><span>Nama Donatur</span><strong>${nama}</strong></div>
+                <div class="receipt-row"><span>Nama Donatur</span><strong>${escapeHTML(nama)}</strong></div>
                 <div class="receipt-row"><span>Nominal QRIS</span><strong style="color:#047857;">Rp ${formatRp(nominal)}</strong></div>
                 <div class="receipt-row"><span>Pos Rekening</span><strong>Kas Umum</strong></div>
-                ${catatan ? `<div class="receipt-row"><span>Doa / Catatan</span><strong>${catatan}</strong></div>` : ''}
+                ${catatan ? `<div class="receipt-row"><span>Doa / Catatan</span><strong>${escapeHTML(catatan)}</strong></div>` : ''}
             `;
         }
 
