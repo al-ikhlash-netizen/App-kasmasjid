@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portal Pendaftaran Donatur & Infak PHBI Rajab - Masjid Jami' Al-Ikhlash</title>
+    <link rel="icon" href="logo_icon.png?v=2026" type="image/png">
+    <link rel="apple-touch-icon" href="logo_icon.png?v=2026">
+    <meta name="theme-color" content="#064e3b">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --emerald-deep: #064e3b;
+            --emerald-mint: #0f766e;
+            --emerald-light: #ecfdf5;
+            --gold-accent: #d97706;
+            --gold-light: #fffbeb;
+            --slate-dark: #0f172a;
+            --slate-muted: #64748b;
+            --bg-page: #f8fafc;
+            --card-shadow: 0 12px 30px -8px rgba(6, 78, 59, 0.10), 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(15, 118, 110, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.08) 0px, transparent 50%);
+            color: var(--slate-dark);
+            min-height: 100vh;
+            padding: 16px 14px 48px 14px;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* HEADER INSTITUSI */
+        .header-card {
+            background: linear-gradient(135deg, var(--emerald-deep) 0%, #022c22 100%);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 16px 35px -10px rgba(6, 78, 59, 0.35);
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::after {
+            content: '\f66f';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -14px;
+            bottom: -22px;
+            font-size: 110px;
+            opacity: 0.07;
+            color: #ffffff;
+        }
+
+        .header-logo {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 2px solid var(--gold-accent);
+            background: #ffffff;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-subtitle {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #a7f3d0;
+            margin-bottom: 3px;
+        }
+
+        .header-title {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+
+        .header-address {
+            font-size: 11.5px;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fde68a;
+        }
+
+        /* TAB PEMILIH PROGRAM */
+        .program-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #ffffff;
+            padding: 7px;
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 12px 10px;
+            border-radius: 13px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--slate-muted);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .tab-btn i {
+            font-size: 17px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--emerald-mint) 0%, var(--emerald-deep) 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 15px rgba(6, 78, 59, 0.22);
+        }
+
+        .tab-btn.active.rajab-theme {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            box-shadow: 0 6px 15px rgba(217, 119, 6, 0.25);
+        }
+
+        /* MAIN CARD */
+        .card-box {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px 18px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 18px;
+        }
+
+        .section-heading {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--emerald-deep);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-desc {
+            font-size: 12.5px;
+            color: var(--slate-muted);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--slate-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 13px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--slate-dark);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            background: #ffffff;
+            border-color: var(--emerald-mint);
+            box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
+        }
+
+        .checkbox-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--slate-muted);
+            cursor: pointer;
+        }
+
+        .checkbox-inline input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--emerald-mint);
+        }
+
+        /* PRESET NOMINAL */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .btn-preset {
+            padding: 10px 6px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--slate-dark);
+            cursor: pointer;
+            transition: 0.18s;
+        }
+
+        .btn-preset.active,
+        .btn-preset:hover {
+            background: var(--emerald-light);
+            border-color: var(--emerald-mint);
+            color: var(--emerald-deep);
+        }
+
+        .nominal-banner {
+            margin-top: 8px;
+            background: var(--emerald-light);
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--emerald-deep);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* QRIS PAYMENT BOX */
+        .qris-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #a7f3d0;
+            border-radius: 20px;
+            padding: 18px 16px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .qris-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--emerald-light);
+            color: var(--emerald-deep);
+            border: 1px solid #6ee7b7;
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .qris-frame {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px;
+            max-width: 270px;
+            margin: 0 auto 12px auto;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            cursor: zoom-in;
+        }
+
+        .qris-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .qris-amount-display {
+            background: #fffbeb;
+            border: 1.5px dashed #f59e0b;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .qris-amount-display span {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #92400e;
+            text-transform: uppercase;
+        }
+
+        .qris-amount-display strong {
+            display: block;
+            font-size: 22px;
+            font-weight: 800;
+            color: #b45309;
+            margin-top: 2px;
+        }
+
+        .qris-helper-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn-helper {
+            padding: 10px 10px;
+            border-radius: 11px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--slate-dark);
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-helper:hover {
+            background: #f1f5f9;
+        }
+
+        .qris-steps {
+            text-align: left;
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 11px 13px;
+            font-size: 11.5px;
+            color: #334155;
+            line-height: 1.55;
+        }
+
+        .qris-steps ol {
+            padding-left: 16px;
+        }
+
+        /* SUBMIT BUTTON */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--emerald-mint) 0%, var(--emerald-deep) 100%);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(6, 78, 59, 0.25);
+            margin-top: 16px;
+            transition: 0.2s;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* SUCCESS RECEIPT VIEW */
+        .success-card {
+            display: none;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 26px 20px;
+            box-shadow: var(--card-shadow);
+            border: 1.5px solid #a7f3d0;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 14px auto;
+        }
+
+        .receipt-summary {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: left;
+            margin: 16px 0;
+            font-size: 12.5px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .receipt-row:last-child {
+            border-bottom: none;
+        }
+
+        .receipt-row span {
+            color: var(--slate-muted);
+        }
+
+        .receipt-row strong {
+            color: var(--slate-dark);
+            text-align: right;
+        }
+
+        .btn-wa-confirm {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            background: #25d366;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 13px;
+            background: #ffffff;
+            color: var(--slate-dark);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* FOOTER LINK */
+        .footer-note {
+            text-align: center;
+            font-size: 12px;
+            color: var(--slate-muted);
+            line-height: 1.5;
+        }
+
+        .footer-note a {
+            color: var(--emerald-mint);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        /* ZOOM MODAL */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .zoom-modal img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 16px;
+            background: #ffffff;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header-card">
+        <img src="logo_icon.png?v=2026" alt="Logo Masjid Jami' Al-Ikhlash" class="header-logo">
+        <div class="header-subtitle">Dewan Kemakmuran Masjid (DKM)</div>
+        <h1 class="header-title">MASJID JAMI' AL-IKHLASH</h1>
+        <p class="header-address">Kp. Ciborerang RT 001 RW 019, Desa Sangkanhurip, Kec. Katapang, Kab. Bandung 40971</p>
+        <div class="header-badge">
+            <i class="fa fa-qrcode"></i> Portal Resmi Donatur & Kegiatan PHBI (Pos Kas Umum)
+        </div>
+    </div>
+
+    <!-- PILIHAN PROGRAM -->
+    <div id="program-tabs-wrap" class="program-tabs">
+        <button type="button" id="tab-btn-donatur" class="tab-btn active" onclick="pilihProgram('DONATUR_BARU')">
+            <i class="fa fa-hand-holding-heart"></i>
+            <span>Gabung Donatur<br>Tetap Bulanan</span>
+        </button>
+        <button type="button" id="tab-btn-rajab" class="tab-btn" onclick="pilihProgram('PHBI_RAJAB')">
+            <i class="fa fa-mosque"></i>
+            <span>Infak Kegiatan<br>PHBI Rajab</span>
+        </button>
+    </div>
+
+    <!-- FORM UTAMA -->
+    <div id="form-wrapper" class="card-box">
+        <div id="program-header-info">
+            <div class="section-heading" id="form-title">
+                <i class="fa fa-user-plus" style="color: var(--emerald-mint);"></i> Pendaftaran Donatur Tetap Bulanan
+            </div>
+            <p class="section-desc" id="form-subtitle">
+                Daftarkan diri Anda sebagai Donatur Tetap Masjid Jami' Al-Ikhlash. Penyaluran infak dilakukan melalui <b>QRIS Resmi Masjid</b> dan masuk otomatis ke pembukuan digital <b>Kas Umum</b>.
+            </p>
+        </div>
+
+        <form id="portal-form" onsubmit="event.preventDefault(); kirimKonfirmasiDonasi();">
+            <div class="form-group">
+                <label id="lbl-nama">Nama Lengkap / Muhsinin *</label>
+                <input type="text" id="inp-nama" placeholder="Contoh: Bpk. H. Ahmad / Ibu Hj. Siti" required>
+                <label class="checkbox-inline" id="wrap-hamba-allah" style="display:none;">
+                    <input type="checkbox" id="chk-hamba-allah" onchange="toggleHambaAllah()">
+                    <span>Sembunyikan nama di laporan (Tulis sebagai <b>Hamba Allah</b>)</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label id="lbl-wa">Nomor WhatsApp Aktif *</label>
+                <input type="tel" id="inp-wa" inputmode="numeric" placeholder="Contoh: 081234567890" required>
+            </div>
+
+            <div class="form-group" id="group-alamat">
+                <label>Alamat / Blok / RT-RW (Opsional)</label>
+                <input type="text" id="inp-alamat" placeholder="Contoh: Kp. Ciborerang RT 02 RW 19">
+            </div>
+
+            <div class="form-group">
+                <label id="lbl-nominal">Pilih atau Ketik Nominal Infak (Rp) *</label>
+                <div class="preset-grid">
+                    <button type="button" class="btn-preset" onclick="setNominal(50000, this)">Rp 50.000</button>
+                    <button type="button" class="btn-preset active" onclick="setNominal(100000, this)">Rp 100.000</button>
+                    <button type="button" class="btn-preset" onclick="setNominal(200000, this)">Rp 200.000</button>
+                    <button type="button" class="btn-preset" onclick="setNominal(300000, this)">Rp 300.000</button>
+                    <button type="button" class="btn-preset" onclick="setNominal(500000, this)">Rp 500.000</button>
+                    <button type="button" class="btn-preset" onclick="setNominal(0, this)">Nominal Lain</button>
+                </div>
+                <input type="number" id="inp-nominal" inputmode="numeric" min="5000" value="100000" placeholder="Masukkan nominal (Rp)..." oninput="updateTampilanNominal()" required>
+                <div class="nominal-banner">
+                    <span>Nominal Penyaluran:</span>
+                    <span id="txt-nominal-preview">Rp 100.000</span>
+                </div>
+            </div>
+
+            <!-- KHUSUS DONATUR TETAP BULANAN -->
+            <div id="group-donatur-rutin-fields">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Mulai Bulan</label>
+                        <select id="inp-bulan"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tahun</label>
+                        <select id="inp-tahun"></select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Jadwal Pengingat Rutin Setiap Bulan</label>
+                    <select id="inp-tgl-ingat">
+                        <option value="1" selected>Setiap Tanggal 1 (Awal Bulan)</option>
+                        <option value="5">Setiap Tanggal 5</option>
+                        <option value="10">Setiap Tanggal 10</option>
+                        <option value="15">Setiap Tanggal 15</option>
+                        <option value="20">Setiap Tanggal 20</option>
+                        <option value="25">Setiap Tanggal 25</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Doa / Titipan Hajat / Keterangan (Opsional)</label>
+                <input type="text" id="inp-catatan" placeholder="Contoh: Semoga keluarga diberikan kesehatan & keberkahan">
+            </div>
+
+            <!-- PANEL PEMBAYARAN QRIS -->
+            <div class="qris-panel">
+                <div class="qris-tag">
+                    <i class="fa fa-shield-alt"></i> QRIS Resmi Masjid Jami' Al-Ikhlash • Kas Umum
+                </div>
+
+                <div class="qris-frame" onclick="bukaZoomQRIS()" title="Klik untuk memperbesar QRIS">
+                    <img src="qris.jpg" alt="QRIS Masjid Jami' Al-Ikhlash" onerror="this.alt='Gambar qris.jpg belum dimuat. Pastikan file qris.jpg tersedia di repositori.';">
+                </div>
+
+                <div class="qris-amount-display">
+                    <span>Total Transfer QRIS (Tanpa Kode Unik)</span>
+                    <strong id="qris-nominal-box">Rp 100.000</strong>
+                </div>
+
+                <div class="qris-helper-btns">
+                    <button type="button" class="btn-helper" onclick="salinNominal()">
+                        <i class="fa fa-copy" style="color: var(--emerald-mint);"></i> <span id="lbl-copy-nom">Salin Nominal</span>
+                    </button>
+                    <a href="qris.jpg" download="QRIS-Masjid-Jami-Al-Ikhlash.jpg" class="btn-helper">
+                        <i class="fa fa-download" style="color: var(--gold-accent);"></i> Simpan QRIS
+                    </a>
+                </div>
+
+                <div class="qris-steps">
+                    <b>Cara Pembayaran QRIS dari HP:</b>
+                    <ol>
+                        <li>Tekan <b>Simpan QRIS</b> (atau screenshot kode QR di atas) & tekan <b>Salin Nominal</b>.</li>
+                        <li>Buka aplikasi <b>Mobile Banking / DANA / GoPay / OVO / ShopeePay</b>, pilih menu <b>QRIS</b>, lalu unggah gambar QRIS dari galeri.</li>
+                        <li>Pastikan nama merchant tertera <b>Masjid Jami' Al-Ikhlash</b>, tempel nominal, lalu selesaikan pembayaran.</li>
+                        <li>Setelah berhasil, tekan tombol <b>Konfirmasi Pembayaran</b> di bawah ini.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button type="submit" id="btn-submit" class="btn-submit">
+                <i class="fa fa-check-circle"></i> Sudah Bayar QRIS & Kirim Konfirmasi
+            </button>
+        </form>
+    </div>
+
+    <!-- KARTU KONFIRMASI BERHASIL -->
+    <div id="success-wrapper" class="success-card">
+        <div class="success-icon">
+            <i class="fa fa-check"></i>
+        </div>
+        <h2 style="font-size: 18px; font-weight: 800; color: var(--emerald-deep); margin-bottom: 6px;">
+            Konfirmasi Berhasil Dikirim!
+        </h2>
+        <p style="font-size: 12.5px; color: var(--slate-muted); line-height: 1.5;">
+            Jazakumullahu khairan katsiran. Data penyaluran Anda sudah masuk ke antrean verifikasi digital <b>DKM Masjid Jami' Al-Ikhlash</b> (Pos Kas Umum).
+        </p>
+
+        <div class="receipt-summary" id="receipt-details"></div>
+
+        <a id="btn-wa-link" href="#" target="_blank" class="btn-wa-confirm">
+            <i class="fab fa-whatsapp" style="font-size: 18px;"></i> Lanjut Konfirmasi ke WhatsApp Admin DKM
+        </a>
+
+        <button type="button" class="btn-secondary" onclick="resetFormPortal()">
+            <i class="fa fa-redo"></i> Isi Formulir Lagi
+        </button>
+    </div>
+
+    <!-- FOOTER LINK -->
+    <div class="footer-note">
+        Sudah terdaftar sebagai Donatur Tetap Bulanan sebelumnya?<br>
+        <a href="bayar.html">Klik di sini untuk menuju Portal Penyaluran Donatur Terdaftar &rarr;</a>
+        <div style="margin-top: 8px; font-size: 11px;">
+            DKM Center Masjid Jami' Al-Ikhlash: <b>0882-2616-5425</b>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PERBESAR QRIS -->
+<div id="zoom-modal" class="zoom-modal" onclick="this.style.display='none'">
+    <img src="qris.jpg" alt="QRIS Masjid Jami' Al-Ikhlash">
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBUSdGMAK1snoB8berOI2MOePu49iCWuqM",
+        authDomain: "kasmasjid-alikhlash.firebaseapp.com",
+        projectId: "kasmasjid-alikhlash",
+        storageBucket: "kasmasjid-alikhlash.firebasestorage.app",
+        messagingSenderId: "1094773543583",
+        appId: "1:1094773543583:web:39c8d2a9515d8446ce88aa"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const NO_WA_ADMIN = "6288226165425";
+    const NAMA_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    let programAktif = "DONATUR_BARU";
+
+    function formatRp(angka) {
+        return new Intl.NumberFormat('id-ID').format(angka || 0);
+    }
+
+    function initPeriode() {
+        const now = new Date();
+        const curMonth = now.getMonth() + 1;
+        const curYear = now.getFullYear();
+
+        const selBulan = document.getElementById('inp-bulan');
+        const selTahun = document.getElementById('inp-tahun');
+
+        selBulan.innerHTML = '';
+        NAMA_BULAN.forEach((nama, idx) => {
+            const val = idx + 1;
+            selBulan.innerHTML += `<option value="${val}" ${val === curMonth ? 'selected' : ''}>${nama}</option>`;
+        });
+
+        selTahun.innerHTML = '';
+        for (let y = curYear; y <= curYear + 1; y++) {
+            selTahun.innerHTML += `<option value="${y}" ${y === curYear ? 'selected' : ''}>${y}</option>`;
+        }
+    }
+
+    window.pilihProgram = function(mode) {
+        programAktif = mode;
+        const btnDonatur = document.getElementById('tab-btn-donatur');
+        const btnRajab = document.getElementById('tab-btn-rajab');
+        const formTitle = document.getElementById('form-title');
+        const formSubtitle = document.getElementById('form-subtitle');
+        const groupRutin = document.getElementById('group-donatur-rutin-fields');
+        const groupAlamat = document.getElementById('group-alamat');
+        const wrapHamba = document.getElementById('wrap-hamba-allah');
+        const lblWa = document.getElementById('lbl-wa');
+        const inpWa = document.getElementById('inp-wa');
+        const lblNominal = document.getElementById('lbl-nominal');
+
+        if (mode === 'PHBI_RAJAB') {
+            btnDonatur.classList.remove('active');
+            btnRajab.classList.add('active', 'rajab-theme');
+
+            formTitle.innerHTML = '<i class="fa fa-mosque" style="color: #d97706;"></i> Infak Kegiatan PHBI Rajab';
+            formSubtitle.innerHTML = 'Salurkan partisipasi infak/donasi kegiatan <b>PHBI Rajab Masjid Jami' Al-Ikhlash</b> melalui QRIS resmi masjid. Dana tercatat otomatis pada pembukuan digital <b>Kas Umum</b>.';
+
+            groupRutin.style.display = 'none';
+            groupAlamat.style.display = 'none';
+            wrapHamba.style.display = 'flex';
+            lblWa.innerText = 'Nomor WhatsApp (Untuk Bukti Terima Kasih)';
+            inpWa.required = false;
+            lblNominal.innerText = 'Pilih atau Ketik Nominal Infak PHBI Rajab (Rp) *';
+        } else {
+            btnRajab.classList.remove('active', 'rajab-theme');
+            btnDonatur.classList.add('active');
+
+            formTitle.innerHTML = '<i class="fa fa-user-plus" style="color: var(--emerald-mint);"></i> Pendaftaran Donatur Tetap Bulanan';
+            formSubtitle.innerHTML = 'Daftarkan diri Anda sebagai <b>Donatur Tetap Bulanan</b> Masjid Jami' Al-Ikhlash. Penyaluran perdana melalui QRIS ini otomatis mengaktifkan ID Donatur Anda pada pembukuan digital <b>Kas Umum</b>.';
+
+            groupRutin.style.display = 'block';
+            groupAlamat.style.display = 'block';
+            wrapHamba.style.display = 'none';
+            document.getElementById('chk-hamba-allah').checked = false;
+            document.getElementById('inp-nama').readOnly = false;
+            lblWa.innerText = 'Nomor WhatsApp Aktif (Untuk Pengingat Bulanan) *';
+            inpWa.required = true;
+            lblNominal.innerText = 'Nominal Komitmen Bulanan (Rp) *';
+        }
+    };
+
+    window.toggleHambaAllah = function() {
+        const chk = document.getElementById('chk-hamba-allah');
+        const inpNama = document.getElementById('inp-nama');
+        if (chk.checked) {
+            inpNama.value = 'Hamba Allah';
+            inpNama.readOnly = true;
+        } else {
+            inpNama.value = '';
+            inpNama.readOnly = false;
+            inpNama.focus();
+        }
+    };
+
+    window.setNominal = function(val, btnEl) {
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        const inp = document.getElementById('inp-nominal');
+        if (val > 0) {
+            inp.value = val;
+        } else {
+            inp.value = '';
+            inp.focus();
+        }
+        updateTampilanNominal();
+    };
+
+    window.updateTampilanNominal = function() {
+        const val = parseInt(document.getElementById('inp-nominal').value, 10) || 0;
+        const formatted = 'Rp ' + formatRp(val);
+        document.getElementById('txt-nominal-preview').innerText = formatted;
+        document.getElementById('qris-nominal-box').innerText = formatted;
+    };
+
+    window.salinNominal = function() {
+        const val = parseInt(document.getElementById('inp-nominal').value, 10) || 0;
+        if (val <= 0) {
+            alert('Masukkan nominal terlebih dahulu.');
+            return;
+        }
+        navigator.clipboard.writeText(String(val)).then(() => {
+            const lbl = document.getElementById('lbl-copy-nom');
+            lbl.innerText = 'Tersalin!';
+            setTimeout(() => { lbl.innerText = 'Salin Nominal'; }, 1800);
+        });
+    };
+
+    window.bukaZoomQRIS = function() {
+        document.getElementById('zoom-modal').style.display = 'flex';
+    };
+
+    window.kirimKonfirmasiDonasi = async function() {
+        const nama = document.getElementById('inp-nama').value.trim();
+        const wa = document.getElementById('inp-wa').value.trim();
+        const alamat = document.getElementById('inp-alamat').value.trim();
+        const nominal = parseInt(document.getElementById('inp-nominal').value, 10);
+        const catatan = document.getElementById('inp-catatan').value.trim();
+
+        if (!nama) {
+            alert('Mohon isi Nama Donatur terlebih dahulu.');
+            return;
+        }
+        if (programAktif === 'DONATUR_BARU' && !wa) {
+            alert('Mohon isi Nomor WhatsApp aktif untuk pengingat donatur bulanan.');
+            return;
+        }
+        if (isNaN(nominal) || nominal < 5000) {
+            alert('Nominal minimal penyaluran adalah Rp 5.000.');
+            return;
+        }
+
+        const btnSubmit = document.getElementById('btn-submit');
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Mengirim Konfirmasi ke Cloud...';
+
+        const now = new Date();
+        const todayStr = now.toISOString().split('T')[0];
+
+        let payload = {};
+        let waText = '';
+        let summaryHTML = '';
+
+        if (programAktif === 'DONATUR_BARU') {
+            const bln = parseInt(document.getElementById('inp-bulan').value, 10);
+            const thn = parseInt(document.getElementById('inp-tahun').value, 10);
+            const tglIngat = parseInt(document.getElementById('inp-tgl-ingat').value, 10) || 1;
+            const bulanKey = `${thn}-${String(bln).padStart(2, '0')}`;
+            const bulanLabel = `${NAMA_BULAN[bln - 1]} ${thn}`;
+
+            payload = {
+                kode: 'BARU',
+                nama: nama,
+                wa: wa,
+                alamat: alamat || '-',
+                rekening: 'Umum',
+                bulan_keys: [bulanKey],
+                bulan_label: bulanLabel,
+                total_transfer: nominal,
+                tanggal_bayar: todayStr,
+                waktu_konfirmasi: now.toISOString(),
+                tgl_ingat: tglIngat,
+                catatan_donatur: catatan || '-',
+                jenis_program: 'DONATUR_BARU',
+                status: 'PENDING'
+            };
+
+            waText =
+                `Assalamu'alaikum Warahmatullahi Wabarakatuh Admin DKM Masjid Jami' Al-Ikhlash 🌿
+
+` +
+                `Saya ingin mengonfirmasi *Pendaftaran Donatur Tetap Bulanan Baru* & pembayaran perdana via *QRIS Masjid*:
+
+` +
+                `• *Nama:* ${nama}
+` +
+                `• *No. WhatsApp:* ${wa}
+` +
+                `• *Komitmen Bulanan:* Rp ${formatRp(nominal)}
+` +
+                `• *Mulai Bulan:* ${bulanLabel}
+` +
+                `• *Pos Rekening:* Kas Umum
+` +
+                (catatan ? `• *Doa/Catatan:* ${catatan}
+` : '') +
+                `
+Mohon dicek mutasi QRIS-nya dan diaktifkan kepesertaan donatur tetapnya. Jazakumullahu khairan katsiran.`;
+
+            summaryHTML = `
+                <div class="receipt-row"><span>Program</span><strong>Daftar Donatur Tetap Bulanan</strong></div>
+                <div class="receipt-row"><span>Nama Donatur</span><strong>${nama}</strong></div>
+                <div class="receipt-row"><span>No. WhatsApp</span><strong>${wa}</strong></div>
+                <div class="receipt-row"><span>Mulai Periode</span><strong>${bulanLabel}</strong></div>
+                <div class="receipt-row"><span>Nominal QRIS</span><strong style="color:#047857;">Rp ${formatRp(nominal)}</strong></div>
+                <div class="receipt-row"><span>Pos Rekening</span><strong>Kas Umum</strong></div>
+            `;
+        } else {
+            payload = {
+                kode: 'PHBI-RAJAB',
+                nama: nama,
+                wa: wa || '-',
+                rekening: 'Umum',
+                bulan_keys: [],
+                bulan_label: 'Kegiatan PHBI Rajab',
+                total_transfer: nominal,
+                tanggal_bayar: todayStr,
+                waktu_konfirmasi: now.toISOString(),
+                catatan_donatur: catatan || '-',
+                jenis_program: 'PHBI_RAJAB',
+                status: 'PENDING'
+            };
+
+            waText =
+                `Assalamu'alaikum Warahmatullahi Wabarakatuh Admin DKM Masjid Jami' Al-Ikhlash 🌿
+
+` +
+                `Saya mengonfirmasi penyaluran *Infak Kegiatan PHBI Rajab* melalui *QRIS Resmi Masjid*:
+
+` +
+                `• *Nama Donatur:* ${nama}
+` +
+                `• *Nominal Infak:* Rp ${formatRp(nominal)}
+` +
+                `• *Pos Rekening:* Kas Umum (PHBI Rajab)
+` +
+                (catatan ? `• *Doa/Catatan:* ${catatan}
+` : '') +
+                `
+Mohon dicek mutasi QRIS-nya. Semoga kegiatan PHBI Rajab berjalan lancar dan penuh keberkahan. Aamiin.`;
+
+            summaryHTML = `
+                <div class="receipt-row"><span>Program</span><strong>Infak Kegiatan PHBI Rajab</strong></div>
+                <div class="receipt-row"><span>Nama Donatur</span><strong>${nama}</strong></div>
+                <div class="receipt-row"><span>Nominal QRIS</span><strong style="color:#047857;">Rp ${formatRp(nominal)}</strong></div>
+                <div class="receipt-row"><span>Pos Rekening</span><strong>Kas Umum</strong></div>
+                ${catatan ? `<div class="receipt-row"><span>Doa / Catatan</span><strong>${catatan}</strong></div>` : ''}
+            `;
+        }
+
+        try {
+            await addDoc(collection(db, "pending_qris_donatur"), payload);
+
+            document.getElementById('receipt-details').innerHTML = summaryHTML;
+            document.getElementById('btn-wa-link').href = `https://wa.me/${NO_WA_ADMIN}?text=${encodeURIComponent(waText)}`;
+
+            document.getElementById('program-tabs-wrap').style.display = 'none';
+            document.getElementById('form-wrapper').style.display = 'none';
+            document.getElementById('success-wrapper').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+            alert('Gagal mengirim konfirmasi ke server: ' + err.message);
+        } finally {
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = '<i class="fa fa-check-circle"></i> Sudah Bayar QRIS & Kirim Konfirmasi';
+        }
+    };
+
+    window.resetFormPortal = function() {
+        document.getElementById('portal-form').reset();
+        document.getElementById('inp-nominal').value = 100000;
+        document.getElementById('inp-nama').readOnly = false;
+        updateTampilanNominal();
+        initPeriode();
+
+        document.getElementById('success-wrapper').style.display = 'none';
+        document.getElementById('program-tabs-wrap').style.display = 'grid';
+        document.getElementById('form-wrapper').style.display = 'block';
+        pilihProgram(programAktif);
+    };
+
+    // Init saat halaman dibuka
+    initPeriode();
+    updateTampilanNominal();
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam = (urlParams.get('tab') || '').toLowerCase();
+    if (tabParam === 'rajab' || tabParam === 'phbi') {
+        pilihProgram('PHBI_RAJAB');
+    } else {
+        pilihProgram('DONATUR_BARU');
+    }
+</script>
+</body>
+</html>
