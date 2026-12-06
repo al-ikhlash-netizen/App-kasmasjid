@@ -937,9 +937,14 @@
         <div class="workspace-banking-card">
             <div class="section-title" style="justify-content: space-between;">
                 <span><i class="fa fa-users"></i> Daftar Donatur Tetap</span>
-                <button type="button" onclick="salinLinkPortalUmum()" style="background:#f1f5f9; color:var(--islamic-green-deep); border:1px solid #cbd5e1; padding:6px 12px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer;">
-                    <i class="fa fa-link"></i> Salin Link Portal
-                </button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" onclick="salinLinkPortalUmum()" style="background:#f1f5f9; color:var(--islamic-green-deep); border:1px solid #cbd5e1; padding:6px 10px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer;" title="Link khusus donatur terdaftar (bayar.html)">
+                        <i class="fa fa-link"></i> Link Donatur Rutin
+                    </button>
+                    <button type="button" onclick="salinLinkDaftarPHBI()" style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:6px 10px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer;" title="Link pendaftaran donatur baru & infak PHBI Rajab (daftar.html)">
+                        <i class="fa fa-user-plus"></i> Link Daftar & PHBI
+                    </button>
+                </div>
             </div>
 
             <!-- RINGKASAN BULAN TERPILIH -->
@@ -1484,7 +1489,7 @@
     // =====================================================================
     // MODUL DONATUR TETAP BULANAN & VERIFIKASI QRIS (ACC 1-KLIK)
     // =====================================================================
-    function generateKodeDonaturOtomatis() {
+    function hitungKodeDonaturBerikutnya() {
         let maxNum = 0;
         window.dbDonatur.forEach(d => {
             if (d.kode && d.kode.toUpperCase().startsWith('DNT-')) {
@@ -1492,8 +1497,12 @@
                 if (!isNaN(num) && num > maxNum) maxNum = num;
             }
         });
+        return `DNT-${String(maxNum + 1).padStart(3, '0')}`;
+    }
+
+    function generateKodeDonaturOtomatis() {
         const elKode = document.getElementById('form-donatur-kode');
-        if (elKode) elKode.value = `DNT-${String(maxNum + 1).padStart(3, '0')}`;
+        if (elKode) elKode.value = hitungKodeDonaturBerikutnya();
     }
 
     async function sinkronkanDonaturPublik(donaturObj) {
@@ -1667,29 +1676,42 @@
 
         sorted.forEach(item => {
             const totalTransfer = parseInt(item.total_transfer, 10) || 0;
+            const jenisProg = item.jenis_program || (item.kode === 'PHBI-RAJAB' ? 'PHBI_RAJAB' : (item.kode === 'BARU' ? 'DONATUR_BARU' : 'DONATUR_RUTIN'));
             const waktuTampil = item.waktu_konfirmasi
                 ? new Date(item.waktu_konfirmasi).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
                 : (item.tanggal_bayar || '-');
+
+            let tagProgramHTML = `<span class="badge-pill badge-lunas" style="font-size:10px; margin-bottom:5px;">DONATUR TETAP</span>`;
+            let btnAccLabel = `ACC 1-Klik (Lunas)`;
+            if (jenisProg === 'DONATUR_BARU') {
+                tagProgramHTML = `<span class="badge-pill" style="background:#dbeafe; color:#1e40af; font-size:10px; margin-bottom:5px;">✨ DAFTAR DONATUR BARU</span>`;
+                btnAccLabel = `ACC & Daftarkan Donatur`;
+            } else if (jenisProg === 'PHBI_RAJAB') {
+                tagProgramHTML = `<span class="badge-pill badge-belum" style="font-size:10px; margin-bottom:5px;">🕌 INFAK PHBI RAJAB</span>`;
+                btnAccLabel = `ACC Infak PHBI Rajab`;
+            }
 
             listEl.innerHTML += `
                 <div class="qris-antrean-card">
                     <div class="qris-antrean-top">
                         <div>
+                            ${tagProgramHTML}
                             <div style="font-size: 14px; font-weight: 800; color: var(--slate-dark);">
                                 ${escapeHTML(item.kode)} • ${escapeHTML(item.nama || 'Donatur')}
                             </div>
                             <div style="font-size: 12px; color: var(--islamic-green-deep); font-weight: 700; margin-top: 3px;">
                                 <i class="fa fa-calendar-check"></i> ${escapeHTML(item.bulan_label || '-')} • Kas ${escapeHTML(item.rekening || 'Umum')}
                             </div>
+                            ${item.wa && item.wa !== '-' ? `<div style="font-size: 11px; color: #047857; margin-top: 2px; font-weight: 700;"><i class="fab fa-whatsapp"></i> ${escapeHTML(item.wa)}</div>` : ''}
                             <div style="font-size: 11px; color: var(--slate-muted); margin-top: 3px;">
-                                <i class="fa fa-clock"></i> ${escapeHTML(waktuTampil)} ${item.catatan_donatur && item.catatan_donatur !== '-' ? '• Pengirim: <b>' + escapeHTML(item.catatan_donatur) + '</b>' : ''}
+                                <i class="fa fa-clock"></i> ${escapeHTML(waktuTampil)} ${item.catatan_donatur && item.catatan_donatur !== '-' ? '• Catatan: <b>' + escapeHTML(item.catatan_donatur) + '</b>' : ''}
                             </div>
                         </div>
                         <div class="qris-nominal-badge">Rp ${formatRp(totalTransfer)}</div>
                     </div>
                     <div style="display: flex; gap: 8px; margin-top: 12px;">
                         <button type="button" class="btn-sm" style="background: #10b981; flex: 2; padding: 12px;" onclick="accPendingDonasi('${item.firebaseId}')">
-                            <i class="fa fa-check-circle"></i> ACC 1-Klik (Lunas)
+                            <i class="fa fa-check-circle"></i> ${btnAccLabel}
                         </button>
                         <button type="button" class="btn-sm bg-red" style="flex: 1; padding: 12px;" onclick="tolakPendingDonasi('${item.firebaseId}')">
                             <i class="fa fa-times"></i> Tolak
@@ -1709,7 +1731,110 @@
         const bulanLabel = item.bulan_label || bulanKeys.join(', ');
         const rekening = item.rekening || 'Umum';
         const tglBayar = item.tanggal_bayar || new Date().toISOString().split('T')[0];
+        const jenisProg = item.jenis_program || (item.kode === 'PHBI-RAJAB' ? 'PHBI_RAJAB' : (item.kode === 'BARU' ? 'DONATUR_BARU' : 'DONATUR_RUTIN'));
 
+        // KASUS 1: PENDAFTARAN DONATUR TETAP BULANAN BARU (DARI daftar.html)
+        if (jenisProg === 'DONATUR_BARU') {
+            const kodeBaru = hitungKodeDonaturBerikutnya();
+            const okBaru = confirm(
+                `KONFIRMASI PENDAFTARAN DONATUR BARU:\n\n` +
+                `ID Donatur Baru: ${kodeBaru}\n` +
+                `Nama: ${item.nama}\n` +
+                `WhatsApp: ${item.wa || '-'}\n` +
+                `Komitmen Bulanan: Rp ${formatRp(totalTransfer)}\n` +
+                `Mulai Periode: ${bulanLabel} (Lunas Bulan Pertama)\n` +
+                `Masuk ke Rekening: Kas ${rekening}\n\n` +
+                `Klik OK untuk mengaktifkan donatur baru & mencatat ke Kas ${rekening}.`
+            );
+            if (!okBaru) return;
+
+            try {
+                const newDonaturPayload = {
+                    kode: kodeBaru,
+                    nama: item.nama || 'Donatur Baru',
+                    wa: item.wa || '',
+                    rekening: rekening,
+                    nominal_komitmen: totalTransfer,
+                    tgl_ingat: parseInt(item.tgl_ingat, 10) || 1,
+                    bulan_lunas: bulanKeys,
+                    created_at: new Date().toISOString()
+                };
+                const addedRef = await addDoc(collection(db, "donatur"), newDonaturPayload);
+                await sinkronkanDonaturPublik(newDonaturPayload);
+
+                const newTxId = 'TX' + Date.now();
+                await addDoc(collection(db, "transaksi"), {
+                    id: newTxId,
+                    tanggal: tglBayar,
+                    jenis: 'Masuk',
+                    rekening: rekening,
+                    nominal: totalTransfer,
+                    uraian: `Donasi Tetap ${kodeBaru} - ${item.nama} (${bulanLabel})`
+                });
+
+                await catatAudit('ACC_DONATUR_BARU', totalTransfer, kodeBaru);
+                await deleteDoc(doc(db, "pending_qris_donatur", pendingId));
+
+                if (item.wa && item.wa !== '-' && confirm(`Donatur Baru ${item.nama} (${kodeBaru}) aktif & masuk ke Kas ${rekening}!\n\nKirim Info ID Donatur & Link Penyaluran Rutin ke WhatsApp sekarang?`)) {
+                    donaturWATerpilih = { firebaseId: addedRef.id, ...newDonaturPayload };
+                    donaturWABulanCustom = bulanLabel;
+                    donaturWANominalCustom = totalTransfer;
+                    kirimWADonatur('welcome');
+                }
+            } catch (err) {
+                alert("Gagal memproses Donatur Baru: " + err.message);
+            }
+            return;
+        }
+
+        // KASUS 2: INFAK KEGIATAN PHBI RAJAB (DARI daftar.html)
+        if (jenisProg === 'PHBI_RAJAB') {
+            const okRajab = confirm(
+                `KONFIRMASI INFAK KEGIATAN PHBI RAJAB:\n\n` +
+                `Donatur: ${item.nama}\n` +
+                `Nominal Mutasi QRIS: Rp ${formatRp(totalTransfer)}\n` +
+                `Masuk ke Rekening: Kas ${rekening}\n\n` +
+                `Klik OK jika dana sudah masuk mutasi QRIS masjid.`
+            );
+            if (!okRajab) return;
+
+            try {
+                const ketTambahan = (item.catatan_donatur && item.catatan_donatur !== '-') ? ` (${item.catatan_donatur})` : '';
+                const newTxId = 'TX' + Date.now();
+                await addDoc(collection(db, "transaksi"), {
+                    id: newTxId,
+                    tanggal: tglBayar,
+                    jenis: 'Masuk',
+                    rekening: rekening,
+                    nominal: totalTransfer,
+                    uraian: `Infak Kegiatan PHBI Rajab - ${item.nama}${ketTambahan}`
+                });
+
+                await catatAudit('ACC_PHBI_RAJAB', totalTransfer, 'PHBI-RAJAB');
+                await deleteDoc(doc(db, "pending_qris_donatur", pendingId));
+
+                const waCleanRajab = normalizeWA(item.wa);
+                if (waCleanRajab && confirm(`Infak PHBI Rajab Rp ${formatRp(totalTransfer)} tercatat di Kas ${rekening}!\n\nKirim bukti terima kasih ke WhatsApp ${item.nama} sekarang?`)) {
+                    const tglIndo = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                    const pesanRajab =
+                        `Assalamu’alaikum Warahmatullahi Wabarakatuh, *${item.nama}* 🌿\n\n` +
+                        `Alhamdulillah, penyaluran *Infak Kegiatan PHBI Rajab* Masjid Jami' Al-Ikhlash telah kami terima dan tercatat di pembukuan digital kas masjid:\n\n` +
+                        `📋 *Tanda Terima Infak PHBI Rajab:*\n` +
+                        `• Nama Donatur: *${item.nama}*\n` +
+                        `• Nominal Diterima: *Rp ${formatRp(totalTransfer)}*\n` +
+                        `• Pos Rekening: *Kas ${rekening}*\n` +
+                        `• Tanggal Diterima: *${tglIndo}*\n\n` +
+                        `Jazakumullah khairan katsiran. Semoga Allah SWT melipatgandakan rezeki dan keberkahan untuk Bapak/Ibu beserta keluarga. Aamiin Ya Rabbal 'Alamin.\n\n` +
+                        `_-- DKM Masjid Jami' Al-Ikhlash (${NO_WA_ADMIN_DKM}) --_`;
+                    window.open(`https://wa.me/${waCleanRajab}?text=${encodeURIComponent(pesanRajab)}`, '_blank');
+                }
+            } catch (err) {
+                alert("Gagal memproses Infak PHBI Rajab: " + err.message);
+            }
+            return;
+        }
+
+        // KASUS 3: DONATUR TETAP TERDAFTAR (DARI bayar.html)
         const ok = confirm(
             `KONFIRMASI ACC 1-KLIK:\n\n` +
             `Donatur: ${item.nama} (${item.kode})\n` +
@@ -1921,7 +2046,14 @@
     window.salinLinkPortalUmum = function() {
         const url = new URL('bayar.html', window.location.href).toString();
         navigator.clipboard.writeText(url).then(() => {
-            alert("Tautan portal pembayaran QRIS donatur berhasil disalin:\n" + url);
+            alert("Tautan portal donatur rutin (bayar.html) berhasil disalin:\n" + url);
+        });
+    }
+
+    window.salinLinkDaftarPHBI = function() {
+        const url = new URL('daftar.html', window.location.href).toString();
+        navigator.clipboard.writeText(url).then(() => {
+            alert("Tautan portal pendaftaran donatur baru & infak PHBI Rajab (daftar.html) berhasil disalin:\n" + url);
         });
     }
 
